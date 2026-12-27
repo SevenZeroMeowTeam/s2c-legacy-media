@@ -27,6 +27,14 @@ target-static/
 /work/*
 !/work/evidence/
 !/work/suite-33.txt
+!/work/suite-34.txt
+
+# 19044 那张盘的读回是"P7 媒体已就绪"唯一的证据。重新读一次随时能再来一遍,
+# 但真机启动之后再读回来证明的是另一件事,所以这一份要留在树里。
+!/work/stick-readback.txt
+!/work/stick-hash.txt
+!/work/stick-compare.json
+!/work/ltsc-iso.sha256.txt
 /out/
 *.bak
 *.bak2

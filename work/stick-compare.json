@@ -1,0 +1,25 @@
+{
+ "stick_files": 913,
+ "staged_files": 912,
+ "stick_bytes": 5039579047,
+ "staged_bytes": 5039579035,
+ "only_stick": [
+  [
+   "System Volume Information/WPSettings.dat",
+   12
+  ]
+ ],
+ "only_staged": [],
+ "size_differs": [],
+ "big": {
+  "sources/install.wim": 4054128535,
+  "sources/boot.wim": 708906988,
+  "cpucheck.exe": 231424,
+  "winject.exe": 531456,
+  "autounattend.xml": 2488,
+  "MEDIA-README.txt": 3546,
+  "boot/bootsect.exe": 110392,
+  "bootmgr": 413738,
+  "efi/boot/bootx64.efi": 1557304
+ }
+}
