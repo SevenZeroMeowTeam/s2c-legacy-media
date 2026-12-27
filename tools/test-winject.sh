@@ -1395,6 +1395,18 @@ chk "the zip carries the binaries, plans, sums and manifest" \
     'grep -q "^bin/cpucheck.exe$" "$WORK/zip-list.txt" && grep -q "^bin/winject.exe$" "$WORK/zip-list.txt" && grep -q "^bin/plans/legacy-image.plan.tsv$" "$WORK/zip-list.txt" && grep -q "^SHA256SUMS.txt$" "$WORK/zip-list.txt" && grep -q "^manifest.json$" "$WORK/zip-list.txt"'
 chk "the zip carries no debug symbols, no maps, no cargo target dir" \
     '! grep -qE "gates/|\.pdb|\.map|cpucheck-target" "$WORK/zip-list.txt"'
+# Same class of mistake one file over: the checksum list was written by hashing from inside bin/, so every
+# entry read ./cpucheck.exe while SHA256SUMS.txt itself sat one level up - "sha256sum -c SHA256SUMS.txt",
+# which the notes tell people to run, failed on all eight lines.  The packager now verifies its own list from
+# the package root, and this proves the layout it writes actually does that on this machine.
+( cd "$FAKE" && find bin -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$FAKE/SHA256SUMS.txt" )
+( cd "$FAKE" && sha256sum -c --quiet SHA256SUMS.txt ) >"$WORK/sums-check.txt" 2>&1; sums_rc=$?
+chk "bin/-prefixed sums verify from the package root" \
+    '[ $sums_rc -eq 0 ] && grep -q " \*bin/cpucheck.exe$" "$FAKE/SHA256SUMS.txt" && grep -q " \*bin/plans/legacy-image.plan.tsv$" "$FAKE/SHA256SUMS.txt"'
+chk "the packager writes that layout and refuses a list it cannot verify" \
+    'grep -q "find bin -type f" "$PKG" && grep -q "sha256sum -c --quiet SHA256SUMS.txt" "$PKG" && grep -q "does not verify from the package root" "$PKG"'
+chk "the root README points at the checksum file where it actually is" \
+    'grep -q "dist/SHA256SUMS.txt" "$RDM" && ! grep -q "dist/bin/SHA256SUMS.txt" "$RDM"'
 echo
 echo "== $pass passed, $fail failed =="
 [ "$fail" -eq 0 ]

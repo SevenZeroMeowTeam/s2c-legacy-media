@@ -217,6 +217,13 @@ PASS  one flipped .text byte is not a relink
 PASS  the root README says what is deliberately not redistributed
 PASS  the root README still lists the real board as the open question
 PASS  images, upstream source and relay scripts stay out of version control
+PASS  the packager has exactly one zip snippet and the suite extracts it
+PASS  the zip snippet runs on a fake out dir
+PASS  the zip carries the binaries, plans, sums and manifest
+PASS  the zip carries no debug symbols, no maps, no cargo target dir
+PASS  bin/-prefixed sums verify from the package root
+PASS  the packager writes that layout and refuses a list it cannot verify
+PASS  the root README points at the checksum file where it actually is
 
-== 192 passed, 0 failed ==
+== 199 passed, 0 failed ==
 SUITE_EXIT=0

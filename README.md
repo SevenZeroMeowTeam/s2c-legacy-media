@@ -34,8 +34,9 @@ code-view GUID 变化，`.text` 差一个字节就中止打包。GitHub Actions 
 外加"清掉 cpucheck 的产物重链一次，两次必须只差链接元数据"——不需要往仓库里塞二进制当基准。
 
 CI 的产物**不是**盘上那一份：runner 自带 rustc 1.100.1，这台机器是 1.97.1，同一份源码链出来的
-`cpucheck.exe` 大小就不同（盘上 231,424 字节，runner 237,568 字节）。所以 `dist/bin/SHA256SUMS.txt`
-只对那一次构建有效；要核对 U 盘上那份，用 `--ref` 让 `tools/ref-diff.py` 按 PE 字段比，而不是比哈希。
+`cpucheck.exe` 大小就不同（盘上 231,424 字节，runner 237,568 字节）。所以 `dist/SHA256SUMS.txt`
+（相对路径带 `bin/` 前缀，在 `dist` 根目录 `sha256sum -c SHA256SUMS.txt` 就能核）只对那一次构建有效；
+要核对 U 盘上那份，用 `--ref` 让 `tools/ref-diff.py` 按 PE 字段比，而不是比哈希。
 
 
 ## 里面有什么
