@@ -1350,6 +1350,16 @@ if [ -f "$WF" ]; then
   chk "the CI job does no imaging work either" '! grep -qEi "dism|diskpart|bcdboot|Mount-Wim|Optimize-Volume" "$WF"'
   chk "an empty artifact upload fails the job" \
       'grep -q "upload-artifact" "$WF" && grep -q "if-no-files-found: error" "$WF"'
+  # The upload list must name every file the packager leaves at the package root.  SHA256SUMS.txt now
+  # hashes LICENSE and NOTICE too, so an artifact carrying the list but not those two files arrives
+  # broken - the same self-inflicted failure as the bin/ prefix once was, one directory over.
+  sed -n '/name: legacy-media-tools/,/if-no-files-found/p' "$WF" \
+      | grep -oE 'dist/[A-Za-z0-9_.-]+' | sort -u > "$WORK/upload-paths.txt"
+  NOUP=0
+  for f in bin LICENSE NOTICE SHA256SUMS.txt manifest.json; do
+    grep -q "^dist/$f$" "$WORK/upload-paths.txt" || { echo "      artifact omits dist/$f"; NOUP=$((NOUP+1)); }
+  done
+  chk "the CI artifact uploads every file the packager writes at the package root" '[ "$NOUP" = 0 ]'
 else
   chk "the packaging workflow exists" 'false'
 fi
@@ -1381,6 +1391,8 @@ rm -rf "$FAKE"; mkdir -p "$FAKE/bin/plans" "$FAKE/gates/cpucheck-target/release"
 printf 'A\n' > "$FAKE/bin/cpucheck.exe"
 printf 'B\n' > "$FAKE/bin/winject.exe"
 printf 'C\n' > "$FAKE/bin/plans/legacy-image.plan.tsv"
+printf 'L\n' > "$FAKE/LICENSE"
+printf 'N\n' > "$FAKE/NOTICE"
 printf 'D\n' > "$FAKE/SHA256SUMS.txt"
 printf 'E\n' > "$FAKE/manifest.json"
 printf 'F\n' > "$FAKE/gates/cpucheck.map"
@@ -1393,18 +1405,22 @@ python -I -c 'import sys,zipfile; [print(n) for n in sorted(zipfile.ZipFile(sys.
 chk "the zip snippet runs on a fake out dir" '[ $zip_rc -eq 0 ] && [ -s "$WORK/zip-list.txt" ]'
 chk "the zip carries the binaries, plans, sums and manifest" \
     'grep -q "^bin/cpucheck.exe$" "$WORK/zip-list.txt" && grep -q "^bin/winject.exe$" "$WORK/zip-list.txt" && grep -q "^bin/plans/legacy-image.plan.tsv$" "$WORK/zip-list.txt" && grep -q "^SHA256SUMS.txt$" "$WORK/zip-list.txt" && grep -q "^manifest.json$" "$WORK/zip-list.txt"'
+chk "the archive that conveys binaries also conveys the license text" \
+    'grep -q "^LICENSE$" "$WORK/zip-list.txt" && grep -q "^NOTICE$" "$WORK/zip-list.txt"'
 chk "the zip carries no debug symbols, no maps, no cargo target dir" \
     '! grep -qE "gates/|\.pdb|\.map|cpucheck-target" "$WORK/zip-list.txt"'
 # Same class of mistake one file over: the checksum list was written by hashing from inside bin/, so every
 # entry read ./cpucheck.exe while SHA256SUMS.txt itself sat one level up - "sha256sum -c SHA256SUMS.txt",
 # which the notes tell people to run, failed on all eight lines.  The packager now verifies its own list from
 # the package root, and this proves the layout it writes actually does that on this machine.
-( cd "$FAKE" && find bin -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$FAKE/SHA256SUMS.txt" )
+( cd "$FAKE" && find bin LICENSE NOTICE -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$FAKE/SHA256SUMS.txt" )
 ( cd "$FAKE" && sha256sum -c --quiet SHA256SUMS.txt ) >"$WORK/sums-check.txt" 2>&1; sums_rc=$?
 chk "bin/-prefixed sums verify from the package root" \
     '[ $sums_rc -eq 0 ] && grep -q " \*bin/cpucheck.exe$" "$FAKE/SHA256SUMS.txt" && grep -q " \*bin/plans/legacy-image.plan.tsv$" "$FAKE/SHA256SUMS.txt"'
+chk "the license text is inside the checksum list too, not only inside the zip" \
+    'grep -q " \*LICENSE$" "$FAKE/SHA256SUMS.txt" && grep -q " \*NOTICE$" "$FAKE/SHA256SUMS.txt"'
 chk "the packager writes that layout and refuses a list it cannot verify" \
-    'grep -q "find bin -type f" "$PKG" && grep -q "sha256sum -c --quiet SHA256SUMS.txt" "$PKG" && grep -q "does not verify from the package root" "$PKG"'
+    'grep -q "find bin LICENSE NOTICE -type f" "$PKG" && grep -q "sha256sum -c --quiet SHA256SUMS.txt" "$PKG" && grep -q "does not verify from the package root" "$PKG"'
 chk "the root README points at the checksum file where it actually is" \
     'grep -q "dist/SHA256SUMS.txt" "$RDM" && ! grep -q "dist/bin/SHA256SUMS.txt" "$RDM"'
 
@@ -1566,6 +1582,66 @@ chk "make-usb.cmd drops a stale V: before cleaning (a re-run is not access-denie
 chk "make-usb.cmd waits for the new volume instead of failing on raw V:" \
     'grep -q ":waitv" "$MU" && grep -q "goto havev" "$MU" && grep -q "ping -n 2" "$MU"'
 rm -rf "$FI" "$FI2" "$FM" "$WORK/fake-media2"
+
+echo "=== 26. the license files match the tree they sit in ==="
+# The repository went public carrying two executables we built, four tracked fixture binaries and a patch
+# whose context lines are upstream AGPL source - with no license file at all.  Prose about licensing ages
+# exactly like the README's instruction-set numbers did (section 23), so every claim below is read out of
+# the file it points at: the GNU text by hash, the "links nothing of ours to hide behind" claim out of
+# Cargo.lock and Cargo.toml, the upstream commits out of the notice, the archive claim out of the packager.
+LIC="$ROOT/LICENSE"
+NTC="$ROOT/NOTICE"
+GNU_SHA=0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+BT='`'
+ORIGIN=$(git -C "$ROOT" remote get-url origin | sed 's#^https://##; s#\.git$##')
+dep_lines() { # crate manifest -> non-blank, non-comment lines inside [dependencies]
+  awk '/^\[dependencies\]/{f=1;next} /^\[/{f=0} f && NF && $0 !~ /^#/' "$1" | wc -l
+}
+locked_is() { grep -qE "^name = \"$2\"$" "$1"; }
+chk "LICENSE and NOTICE are tracked, not sitting untracked in the working tree" \
+    'git -C "$ROOT" ls-files --error-unmatch LICENSE NOTICE >/dev/null 2>&1'
+chk "LICENSE is the GNU AGPL text byte for byte (34523 bytes, sha pinned)" \
+    '[ "$(wc -c <"$LIC")" = 34523 ] && [ "$(sha256sum -b "$LIC" | cut -d" " -f1)" = "$GNU_SHA" ]'
+chk "LICENSE is the Affero text and not a neighbour (title, date, section 13)" \
+    'grep -q "^                    GNU AFFERO GENERAL PUBLIC LICENSE$" "$LIC" && grep -q "^ *Version 3, 19 November 2007$" "$LIC" && grep -q "^  13. Remote Network Interaction; Use with the GNU General Public License.$" "$LIC"'
+MUT="$WORK/lic-mutant.txt"
+python -I -c 'import sys
+b = bytearray(open(sys.argv[1], "rb").read())
+i = b.index(b"AFFERO")
+b[i] = 0x61 if b[i] == 0x41 else 0x41
+open(sys.argv[2], "wb").write(bytes(b))' "$LIC" "$MUT"
+chk "one edited letter keeps the size but breaks the hash, so the pin is not a size check" \
+    '[ "$(wc -c <"$MUT")" = 34523 ] && [ "$(sha256sum -b "$MUT" | cut -d" " -f1)" != "$GNU_SHA" ]'
+chk "NOTICE gives both upstream AGPL forms, not one of them" \
+    'grep -q "AGPL-3.0-only" "$NTC" && grep -q "AGPL-3.0-or-later" "$NTC"'
+chk "NOTICE names all four projects the image draws on" \
+    'grep -q "Arke" "$NTC" && grep -q "Argus" "$NTC" && grep -q "WinRust" "$NTC" && grep -q "rustyfiles" "$NTC"'
+chk "NOTICE carries the upstream commit ids instead of a bare link" \
+    'grep -q "06c1ea9fddf591f1c44345c741b1f3002e8a59bf" "$NTC" && grep -q "2eb16c73b31b26226ff003939a502355c1d247c9" "$NTC" && grep -q "ab275583cacc53ef51404bce87a325d6cff242bc" "$NTC" && grep -q "2cb9b22ab9c733a044bc1f543732981f5aa1ab96" "$NTC"'
+chk "NOTICE says why -only is forced: the patch context is Arke source" \
+    'grep -q "legacy-no-cf.diff" "$NTC" && grep -q "s2c-win-hardening" "$NTC"'
+for c in winject tools/cpucheck; do
+  chk "$c links no crates.io code ([dependencies] empty, Cargo.lock one package)" \
+      'grep -q "^\[dependencies\]$" "$ROOT/$c/Cargo.toml" && [ "$(dep_lines "$ROOT/$c/Cargo.toml")" = 0 ] && [ "$(grep -cF "[[package]]" "$ROOT/$c/Cargo.lock")" = 1 ]'
+done
+chk "the one locked package in each is the crate itself, not a vendored dependency" \
+    'locked_is "$ROOT/winject/Cargo.lock" winject && locked_is "$ROOT/tools/cpucheck/Cargo.lock" cpucheck'
+chk "every tracked crate manifest declares the license in its own metadata" \
+    'n=0; bad=0; for t in $(git -C "$ROOT" ls-files | grep -E "/Cargo.toml$"); do n=$((n+1)); grep -q "^license = " "$ROOT/$t" || bad=$((bad+1)); done; [ "$bad" = 0 ] && [ "$n" -ge 4 ]'
+chk "the only tracked binaries are the scanner fixtures, and both fixture crates keep their source" \
+    '[ "$(git -C "$ROOT" ls-files "*.exe" | grep -vc "^tools/fixtures/")" = 0 ] && [ "$(git -C "$ROOT" ls-files "*.exe" | wc -l)" = 4 ] && [ -f "$ROOT/tools/fixtures/isaprobe/src/main.rs" ] && [ -f "$ROOT/tools/fixtures/dispatchprobe/src/main.rs" ]'
+chk "no Microsoft image or binary is tracked (iso/wim/esd/swm/dll/sys/cab)" \
+    '! git -C "$ROOT" ls-files | grep -iE "\.(iso|wim|esd|swm|dll|sys|cab)$"'
+chk "the README names the two files instead of only describing a license" \
+    'grep -q "LICENSE$BT" "$ROOT/README.md" && grep -q "NOTICE$BT" "$ROOT/README.md"'
+chk "the README no longer claims the tree holds no upstream source lines" \
+    '! grep -q "这个仓库里不含他们的源码，也不含微软的源码" "$ROOT/README.md"'
+chk "the licensing rewrite kept the no-activation boundary in both files" \
+    'grep -q "没有任何激活、KMS 或许可证绕过工具" "$ROOT/README.md" && grep -q "KMS" "$NTC"'
+chk "NOTICE points the corresponding-source offer at the remote this tree pushes to" \
+    'grep -qF "$ORIGIN" "$NTC"'
+chk "the packager refuses to convey binaries with no license text beside them" \
+    'grep -q "cannot convey binaries without it" "$PKG"'
 
 echo
 echo "== $pass passed, $fail failed =="

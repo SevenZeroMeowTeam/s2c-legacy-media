@@ -106,10 +106,23 @@ winject verify --root W:\ --plan plans\legacy-image.plan.tsv
 
 ## 来源与许可
 
-- `README.upstream.md` 是上游 S2C 项目说明的原文存档，只用来说明镜像里那五个 Rust 程序是什么：Arke 是
-  AGPL-3.0-only，Argus 是 AGPL-3.0-or-later，取自 WinRust 和 rustyfiles 的部分保留 MIT，版权归上游作者。
-  这个仓库里不含他们的源码，也不含微软的源码。
-- 这个分支自己写的部分（`winject/`、`tools/cpucheck/`、`tools/*.py`、`tools/*.sh`、`docs/`、`plans/`）是这几次
-  测量与打包的产物。**没有任何激活、KMS 或许可证绕过工具**：`LabConfig` 那五项关掉的是安装程序的硬件检查
-  （TPM、Secure Boot、CPU、内存、存储），和授权无关，系统授权自行准备。
+许可证全文在 `LICENSE`（AGPL-3.0，逐字节等于 GNU 官方的 `agpl-3.0.txt`）；上游归属、可执行文件的
+对应源码怎么取、以及哪些东西是故意不进仓库的，写在 `NOTICE`。这里只留读者最需要当场知道的几条：
+
+- **本仓库自己的内容按 AGPL-3.0-only 发布**（`winject/`、`tools/cpucheck/`、`tools/*.py`、`tools/*.sh`、
+  `tools/*.cmd`、`docs/`、`plans/`）。标 `-only` 而不是 `-or-later`，是因为 `patches/legacy-no-cf.diff`
+  的上下文行本身就是上游 Arke `shared/s2c-win-hardening/src/lib.rs` 的源码，而 Arke 是 AGPL-3.0-only——
+  衍生作品没有"或以后版本"这个选项可挑。
+- **镜像里那五个 Rust 程序不是这里写的**：Arke 是 AGPL-3.0-only，Argus 是 AGPL-3.0-or-later，取自
+  WinRust 和 rustyfiles 的部分保留 MIT，版权归上游作者；`README.upstream.md` 是上游项目说明的原文存档。
+  仓库里不含那两棵源码树（约 120 MB，`.gitignore` 排除），只含上面那份补丁的上下文行。**把装着
+  Arke/Argus 的系统交给别人时，同时给出他们的对应完整源码是交付方的义务**，本仓库不代做这一步。
+- **压缩包里的两个 exe 有对应源码**：`winject.exe` 和 `cpucheck.exe` 都是零依赖 crate（两个
+  `Cargo.lock` 各只有 1 个 `[[package]]`），链接进来的第三方代码只有 rustc 标准库（MIT OR
+  Apache-2.0）和被 `+crt-static` 静态链接的 MSVC CRT（受微软发行条款约束，不以源码提供）；
+  对应完整源码就是 `manifest.json` 里 `generated_from` 记的那个提交的整棵树。`LICENSE` 和 `NOTICE`
+  现在跟着 zip 一起发，不再只存在于仓库里。
+- **没有任何激活、KMS 或许可证绕过工具**：`LabConfig` 那五项关掉的是安装程序的硬件检查
+  （TPM、Secure Boot、CPU、内存、存储），和授权无关，系统授权自行准备。微软的 ISO、镜像和更新
+  一律不重新分发——出盘要的是使用者自己下载、自己核对哈希的原版媒体。
 

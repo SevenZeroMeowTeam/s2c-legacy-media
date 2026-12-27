@@ -23,7 +23,8 @@ STATIC_RUSTFLAGS="-C target-cpu=x86-64 -C target-feature=+cmpxchg16b -C target-f
 usage() {
   cat <<EOF
 usage: tools/package-release.sh [--out DIR] [--media DIR] [--ref FILE] [--skip-build] [--help]
-  --out DIR      where to put bin/, SHA256SUMS.txt, manifest.json and the zip (default ./dist)
+  --out DIR      where to put bin/, LICENSE, NOTICE, SHA256SUMS.txt, manifest.json and the zip
+                 (default ./dist)
   --media DIR    also copy the tools and notes into an already-staged media tree (must contain sources/)
   --ref FILE     compare the packaged cpucheck.exe with a binary already on the stick: only the link
                  timestamps and the code-view GUID may differ, anything else stops the package
@@ -135,6 +136,16 @@ for f in plans/legacy-image.plan.tsv plans/ltsc-2021.plan.tsv; do
   cp "$ROOT/$f" "$BIN/plans/" || fail "could not copy $f"
 done
 
+# AGPL-3.0 section 6: this archive conveys winject.exe and cpucheck.exe, so the license text and the
+# notice that names their corresponding source have to travel inside it.  A zip of binaries with no
+# license is a distribution whose terms nobody receiving it can read, and no repository file fixes that.
+echo "=== license ==="
+for f in LICENSE NOTICE; do
+  [ -f "$ROOT/$f" ] || fail "the package is missing $f - the archive cannot convey binaries without it"
+  cp "$ROOT/$f" "$OUT/$f" || fail "could not copy $f"
+done
+note "LICENSE $(wc -c <"$OUT/LICENSE") bytes, NOTICE $(wc -c <"$OUT/NOTICE") bytes"
+
 echo "=== reproducibility against a reference build ==="
 if [ -n "$REF" ]; then
   [ -f "$REF" ] || fail "--ref $REF does not exist"
@@ -155,7 +166,7 @@ echo "=== hashes ==="
 # bin/ wrote ./cpucheck.exe while SHA256SUMS.txt itself sat one level up, and the verification the notes tell
 # people to run - sha256sum -c SHA256SUMS.txt - failed on every line.  Then verify it for real, here, from the
 # package root; a checksum file nobody could check is a receipt, not a gate.
-( cd "$OUT" && find bin -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$OUT/SHA256SUMS.txt" )
+( cd "$OUT" && find bin LICENSE NOTICE -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$OUT/SHA256SUMS.txt" )
 [ -s "$OUT/SHA256SUMS.txt" ] || fail "SHA256SUMS.txt came out empty"
 wc -l < "$OUT/SHA256SUMS.txt" | sed 's/^/  /;s/$/ files hashed/'
 ( cd "$OUT" && sha256sum -c --quiet SHA256SUMS.txt ) || fail "SHA256SUMS.txt does not verify from the package root"
@@ -209,7 +220,7 @@ with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):
             p = os.path.join(base, name)
             z.write(p, os.path.relpath(p, out))
-    for name in ('SHA256SUMS.txt', 'manifest.json'):
+    for name in ('LICENSE', 'NOTICE', 'SHA256SUMS.txt', 'manifest.json'):
         z.write(os.path.join(out, name), name)
 print('  wrote %s (%d bytes)' % (zip_path, os.path.getsize(zip_path)))
 PYPY
