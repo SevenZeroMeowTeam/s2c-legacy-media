@@ -61,6 +61,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          # built by the runner's rustc, so these hashes are not the ones on the stick (see README); the
+          # gates that matter here are the ISA/dispatch/claims ones, which do not depend on the compiler
           name: legacy-media-tools
           path: |
             dist/bin
