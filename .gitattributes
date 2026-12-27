@@ -1,0 +1,29 @@
+# End of line, declared rather than left to whoever cloned the tree last.
+#
+# This matters here specifically: the runner image for the packaging job is Windows, where git defaults to
+# core.autocrlf=true, which would check out tools/package-release.sh with CRLF and kill bash on the first
+# line - while tools/legacy-install.cmd and make-usb.cmd genuinely need CRLF because cmd.exe mis-parses
+# LF-only batch files, and tools/MEDIA-README.txt is UTF-8 in the tree and converted to GBK+CRLF only when
+# it lands on the stick.
+
+* text=auto eol=lf
+
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.reg   text eol=crlf
+*.ps1   text eol=crlf
+
+*.exe   binary
+*.dll   binary
+*.pdb   binary
+*.map   text eol=lf
+
+# .txt holds both the UTF-8 notes and the scanner output; the GBK copies never enter the tree
+*.txt   text eol=lf
+*.tsv   text eol=lf
+*.json  text eol=lf
+*.xml   text eol=lf
+*.diff  text eol=lf
+*.yml   text eol=lf
+
+*.lock  text eol=lf

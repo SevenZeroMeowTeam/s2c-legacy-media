@@ -1,0 +1,33 @@
+# --- third-party content this repo deliberately does not redistribute -------
+# 上游 S2C 预览发布的完整源码树（120 MB / 4637 个文件），只在本地用来核对哈希
+/upstream-source/
+# 微软的 ISO / WIM / 分卷 / 磁盘镜像：一律不进版本库
+*.iso
+*.wim
+*.swm
+*.esd
+*.vhd
+*.vhdx
+*.wimmount
+
+# --- build output -----------------------------------------------------------
+target/
+target-static/
+**/__pycache__/
+*.pdb
+*.ilk
+*.exp
+
+# --- one-off download plumbing (names a relay host and a private key path) ---
+/tools/s2c-*.sh
+/tools/relay-get.sh
+/tools/relay-server.py
+
+# --- scratch: everything under work/ is regenerable, except what we keep -----
+/work/*
+!/work/evidence/
+!/work/suite-32.txt
+/out/
+*.bak
+*.bak2
+*.bak[0-9]
