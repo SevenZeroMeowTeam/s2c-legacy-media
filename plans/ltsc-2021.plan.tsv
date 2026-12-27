@@ -1,0 +1,251 @@
+# 2026-12-27 boot-chain ISA scan of this base (33 files, tools/collect-boot-evidence.sh): SSE4.1 0, SSE4.2 only winload 6 (ungated 0), storage/USB/filesystem/session/GUI stacks all fault_total 0.  29716 for comparison: SSE4.2 91 across ntdll 26 / ntoskrnl 26 / winload 16 / winload 16 / win32kbase 5 / services 2.  Evidence work/evidence/19044-boot-chain.json, scanner sha256 513a4e1351362749.
+# Windows 10 IoT Enterprise LTSC 2021 (build 19044) plan for the legacy AM3+ board.
+#
+# Different from the SV09 plans on purpose: Windows 10 Setup has no TPM / Secure Boot /
+# CPU model / RAM appraisal, so nothing here touches Setup\LabConfig and the four
+# bypass layers of plans/legacy-bypass.plan.tsv are not carried over. Adding them would
+# be noise: 19044 never reads them.
+#
+# Also not here:
+#   drivers      injected by dism from the media's drivers\ directory (/Add-Driver), the
+#                plan format has no driver row. RX 5600 XT / RTL8168 / RTL8852BE need the
+#                vendor packages - see tools/drivers-README.txt.
+#   CPU features nothing in the registry changes the instruction set. cpucheck.exe measures the
+#                board; tools/isa-check.py measures a binary. The shipped 29716 binaries were
+#                re-measured 2026-12-27 with the corrected scanner: Arke explorer.exe 9075, Argus
+#                Taskmgr.exe 7153, our baseline rebuild of Argus 7242, rex-ext-host.exe 0 faulting
+#                encodings (41 tzcnt aliases). Categories in the two big ones: AVX/AVX2, AVX+AES,
+#                legacy AES-NI, AVX-512 (zmm), SSSE3 (pshufb - K10 has SSE3/SSE4a but no SSSE3),
+#                SHA-NI, PCLMULQDQ, BMI1/2, SSE4.1 (only 5 in Taskmgr; the earlier "296" was
+#                pextrw's SSE2 GPR form mislabelled) and 2 crc32 SSE4.2 in each.
+#                A linker map settles where they live: of the rebuild's 7242 sites, 7225 join a
+#                symbol, 0 are unplaceable, and 7120 sit inside functions whose own name is the
+#                ISA backend (zune_jpeg avx2, aho_corasick teddy/SlimAVX2, memchr avx2, crc32fast
+#                pclmulqdq, keccak avx512, sha2 x86_avx2/x86_sha, ...). The other 105 are CRT
+#                memmove/memset, both reachable from a CPUID probe. So -C target-cpu cannot remove
+#                them and "rebuild until isa-check says 0" is not a reachable gate - runtime
+#                dispatch is the mechanism, and only running on the board (or a VM with the CPUID
+#                feature bits hidden) proves the dispatch declines them on K10.
+#                The rebuilds link the CRT statically (-C target-feature=+crt-static) because this
+#                install.wim ships no System32\vcruntime140.dll at all - only vcruntime140_clr0400.dll
+#                and a private copy inside Edge - so a dynamically linked exe would die with
+#                STATUS_DLL_NOT_FOUND before main().  The cost is that the CRT's own tuned memcpy/
+#                memset joins the binary (the 105 non-named-backend sites above), and that cost is
+#                now named rather than trusted: 0x6df11 `cmp [rip+0x261c8],3` -> __isa_available and
+#                0x6df40 `test [rip+0x26dbd],2` -> __favor guard the first `vmovdqu ymm0`, and
+#                __isa_available_init (CPUID + xgetbv) is linked in to write the variable.
+#                tools/crt-dispatch.py rebuilds that join from the linker map plus isa-check's JSON,
+#                and suite section 16 pins it.  Same tool cannot certify Rust's #[target_feature]
+#                kernels, which is why the board test is still the only closure for P3 criterion 3.
+#                Gate used instead: fixture coverage 14/14, attribution unplaced=0, the CRT
+#                dispatch check naming its variable, then the board.
+#                The "gated elsewhere" part was then measured rather than assumed.  isa-check.py
+#                --emit-edges rebuilds the direct call graph (Arke 242,693 edges from 398,321
+#                call sites; Argus 137,319 from 285,778) and crt-dispatch.py --callers asks, per
+#                faulting function, whether every direct caller reads a CPUID-derived variable
+#                before its call site.  Result on 2026-12-27 with the variable rule alone: nothing
+#                is rescued.  Arke =
+#                DISPATCHED=3 / CALLER-UNGUARDED=56 / NO-DIRECT-CALLER=88, Argus = 2 / 18 / 44.
+#                Two counters describe the residue: of Arke's 138 unexplained functions, 3 sit
+#                within 3 hops of a CPUID function and 3 have a caller that compares some
+#                [rip+disp] whose name is not in ISA_VARS.  The rest is a shape the rule must not
+#                credit - flate2::crc::Crc::update@0x1b4b920 does `movzx eax, byte ptr
+#                [rcx+0xc]` (a strategy byte inside the struct, filled at Crc::new time) and then
+#                branches to 0x1b26d50 (legacy pclmulqdq), 0x1b26af0 and 0x1b27210 (VEX backends)
+#                and 0x1b264a0 (scalar, nothing non-baseline).  Treating "a register was compared"
+#                as a gate would credit every `if` in the binary, so it stays unexplained.
+#                Watch-list of plainly unguarded direct calls for the board run: jpeg_decoder
+#                append_row_immediate -> pmulhrsw (SSSE3, #UD on K10),
+#                encoding_rs::utf8_valid_up_to -> AVX2, zip::aes::Cipher::crypt_in_place -> AES-NI.
+#                Pinned by tools/fixtures/dispatchprobe.exe + suite section 17 (guarded call ->
+#                DISPATCHED-BY-CALLER, unguarded call -> CALLER-UNGUARDED, sibling tail jmp ->
+#                NO-DIRECT-CALLER); winject.exe --callers still says DISPATCHED=2 and exits 0.
+#                The verdict then moved on a tool improvement rather than a new binary: a caller
+#                whose only evidence is a *call* to a function whose map symbol names a CPUID
+#                detector is now credited too (DETECTOR matches
+#                std_detect::detect::cache::detect_and_initialize / detect_and_cache_features,
+#                __isa_available_init, cpufactory, KeCheckProcessorFeatures). That is the real shape
+#                of is_x86_feature_detected!: CPUID runs only on the detector's first call and a
+#                cache serves every later one, so the caller body holds neither cpuid nor a nameable
+#                variable, and only the callee's name can pay for the gate.  Argus goes from
+#                DISPATCHED=2 to 2 + DISPATCHED-BY-CALLER=10 with CALLER-UNGUARDED 18 -> 8, Arke
+#                from 3 to 3 + 6; the fixture gained a fourth kernel that reads no variable at all
+#                and is credited purely by the called name (suite section 17).  Still nothing from
+#                either rebuild was installed: both stay *.unverified.exe, and the board is the only
+#                closure. "Gated" is not the same question as "has somewhere to fall back to", so
+#                from 2026-12-27 tools/backend-fallback.py measures the second one: for each
+#                still-faulting function it looks for another direct call target within 0x400 bytes
+#                of the same caller whose own body is baseline-clean, that is not a
+#                panic/alloc/format helper, and whose symbol either shares >= 12 characters inside
+#                one identifier (SAME_NAME - the pair it exists for is
+#                httparse::simd::avx2::match_header_value_simd_avx2 next to ...::sse42::..., which a
+#                plain prefix test misses because the backend name sits mid-path) or only a whole
+#                path token (SAME_CRATE, a lead rather than a claim; the crate hash is parsed away,
+#                not compared). Relaxed: Argus 5 functions with a sibling / 3 without / 44 with no
+#                caller, Arke 30 / 20 / 88.  Strict (SAME_NAME only): Argus 2 / 6, Arke 3 / 47.
+#                winject: zero residue, exit 0. The strict list is the thing to act on - zune_jpeg
+#                idct/upsampler avx2, crc32fast pclmulqdq, memchr avx2 Finder, aes x86_vaes,
+#                simdutf8 avx2 - but aes selects its soft backend through a cpufactory function
+#                pointer, which by construction never appears inside one caller body, so FAULT-ONLY
+#                there means "this tool cannot see the dispatch", not "there is no fallback".
+#                Widening the window without the name rule manufactures confidence: the first five
+#                extra "backups" it found were core::panicking::panic and
+#                alloc::raw_vec::handle_error sitting nearby.  Pinned by suite section 18.
+#                Two tools added on 2026-12-27 answer the two questions a caller graph cannot. The
+#                first is source-gate.py: "gated" is a property of the crate that emitted the
+#                kernel, and that is only readable from crate source, so it takes the crate name out
+#                of the mangled symbol (inside a ?dtor$..@?0?_R.. thunk too), opens
+#                <registry>/src/index.crates.io-*/<crate>-<ver>/src, and collects
+#                is_x86_feature_detected!("<ext>") and cpufeatures::new!(h, "<ext>") sites. With no
+#                gate of its own it goes one dependency deep, but only with a real link: zune-jpeg
+#                is credited because zune-core::DecoderOptions::use_avx2() is called by name there,
+#                rand_chacha because ppv-lite86 is reached through a dispatch! site, and a
+#                dependency that merely contains a detector is filed dep-only and cannot carry a
+#                verdict. Argus strict = 50 rows, all 50 RUNTIME-GATED, exit 0; Arke = 100 RUNTIME-
+#                GATED + 35 C-SYMBOL, exit 1, and those 35 are the boundary of the method, not a
+#                finding. It also corrected two of my own citations: zune-jpeg color_convert.rs:372
+#                and simdutf8 basic.rs:83 are a #[cfg(test)] block and a /// doc example, not
+#                shipped gates - the ones that decide the question are aho-corasick
+#                packed/teddy/builder.rs:679/705 and simdutf8 implementation/x86/mod.rs:41 - so
+#                every site is now tagged test-or-not and only a non-test gate can support a
+#                verdict. IMPLIES excuses an extension (a kernel needing avx2 is unreachable once
+#                the avx2 gate says no, so ssse3 needs no gate of its own) and never claims one is
+#                present. Suite section 19 pins it against a synthetic registry that exercises all
+#                six verdicts plus both traps, then re-runs both real binaries.
+#                The second is stub-dispatch.py, for residue that has no crate source at all: it
+#                asks who is allowed to reach a non-baseline stub, over three kinds of inbound edge
+#                (call, jump, and the 8-byte absolute slots in .rdata/.data/.fptable that the
+#                base-relocation block names - type 3 HIGHLOW or 10 DIR64, because a stored function
+#                address has to survive ASLR. Six guard shapes are now recognised: the CRT comparing
+#                __isa_available; a call to a detector-named function; a cpufactory table; a tail
+#                stub reading __use_fma3_lib; the guard sitting in the public entry itself (libucrt
+#                cosf opens cmp dword [rip+0xbc7059],0 / je baseline, so the VEX path is the
+#                fall-through); and destructor thunks, registered only inside their parent, so they
+#                run iff the parent ran. A seventh cost a round of false confidence: crc32fast::hash
+#                asks a *function* (call ..pclmulqdq::State::detect, cmp eax,1) instead of reading a
+#                variable, so the callee body is now disassembled to confirm it really executes
+#                CPUID - crediting by name alone had made three crc32fast kernels look unguarded.
+#                Two rules keep the rest honest: a pure jmp thunk is linker routing and not a guard,
+#                and UNREFERENCED is a limit of the graph rather than evidence, so a kernel may not
+#                inherit safety from a caller that is itself unreached. The fixture shows why - with
+#                --edges it is 1 STUB-GATED + 3 CALLER-ONLY and exit 1, without edges the same
+#                binary reads 4 of 4 explained and exits 0. Measured: Arke non-Rust rows 59 of 59
+#                explained with 59 observed CPUID tests (22 STUB-GATED, 11 SELF-GATED, 24 DTOR-IN-
+#                PARENT, 2 CALLED-BY-GATED), exit 0; Arke full 101/138 with 67 seen; Argus 44/52
+#                with 8 seen, 8 CALLER-ONLY, 36 UNREFERENCED and 0 TABLE-REF, exit 1. The one row
+#                earlier filed as an open pointer-table lead was a false positive of my own tool:
+#                .rdata:0x3741210 holds four-byte table offsets (0x66000, 0x6bc00, 0x72c00,
+#                0xb3400), the slot value is 0x72c00000006bc00 rather than base + rva, neither
+#                binary carries a single HIGHLOW or DIR64 relocation, and walking all 26,825 .pdata
+#                functions over 46.63 MB of code with skipdata on found no rip-relative load
+#                touching it. data_refs now requires an 8-byte, 8-aligned, relocated match and
+#                reports the byte patterns it refused to count. $stateUnwindMap$ and $ip2state$
+#                slots are excluded as a function's own unwind bookkeeping; counting them would have
+#                turned those 24 dtors into pointer-table leads. The two sides agree where they
+#                overlap: the 34 Arke CALLER-ONLY rows are the same crates source-gate credits as
+#                RUNTIME-GATED. Still nothing installed - P3 criterion 3 is the board, and both
+#                binaries remain *.unverified.exe. Tightening the rule moves rows from TABLE-REF to
+#                UNREFERENCED, and UNREFERENCED is still only the limit of the scan, not a safety
+#                claim - aho-corasick rests on its crate-source is_available_ssse3 /
+#                is_available_avx2 gates instead. Pinned by suite section 20, whose sdunit blob now
+#                carries a relocated vtable slot, a relocated slot inside an unwind map, an
+#                unrelocated 8-byte absolute value and a bare 4-byte RVA pattern, and counts only
+#                the first as a way in.
+#                The winject crate itself now has 38 unit tests in
+#                src/{plan,hive,util,unattend,dism,scrub,main}.rs, where before only sha256.rs had
+#                any, and writing them turned up three bugs that were already in the shipped binary.
+#                RegKind::parse stripped the reg_ prefix but not the underscores, so REG_EXPAND_SZ
+#                arrived as expand_sz and REG_MULTI_SZ as multi_sz and both were rejected as unknown
+#                types, and the unwrap_or(s) fallback returned the un-lowered string so a bare
+#                EXPAND_SZ failed too - the live plan uses only dword and sz, which is why nobody
+#                hit it. unattend.rs esc() only turned a quote into &quot; and let & and < and >
+#                through, so one ampersand in --timezone, --user or --password made the answer file
+#                stop being XML and Setup ignored the whole document, which is exactly the
+#                interactive fallback the media exists to avoid; it now emits all five entities.
+#                parse_args treated every flag written without = as valued and ate the next token,
+#                so winject hash --dry-run F:\a.dll swallowed the file as the flag value; BOOL_FLAGS
+#                is consulted first. Help was also missing selftest, --no-verify and --bootable, and
+#                the key row now lists the four type spellings. hive_file compares only the label
+#                case-insensitively, so USER:Documents\ntuser.dat is no longer rewritten to
+#                DOCUMENTS\NTUSER.DAT. To test any of this without a registry or an applied image
+#                the pure parts were split out - plan::parse_lines, hive::parse_children,
+#                hive::is_control_set - and the parse_children case is the old bug where stripping
+#                the mount point instead of the queried path dropped every ControlSet. Suite section
+#                21 runs cargo test, then reproduces all three bugs against the rebuilt binary,
+#                checks that HELP and dispatch agree on the verb set, and re-runs isa-check on the
+#                winject.exe built with -C target-cpu=x86-64 -C target-feature=+cmpxchg16b (exit 0,
+#                0 faulting instructions). winject.exe is not one of the plan's file rows, so
+#                nothing on the media needs a new hash. Pinned by suite section 21.
+#                Rebuild with -C target-cpu=x86-64 -C target-feature=+cmpxchg16b; tools/
+#                build-legacy-rust.sh only copies a binary into the media tree on isa-check exit 0,
+#                so every Rust component above is currently held as *.unverified.exe.
+#                imports-diff.py parses data directory 13 since 2026-12-27, which changes how a
+#                rebuild is read: the Arke rebuild delay-loads the 19 DLLs (dwmapi, dxgi, d3d11,
+#                dcomp, dwrite, uiautomationcore, winhttp, ...) that the released binary imports
+#                statically, so those are moved to first-call loading, not features compiled out.
+# VERIFIED AGAINST THIS IMAGE'S OWN HIVES (2026-12-27, docs/LEGACY-BUILD-PLAN.md P6).  The
+# SYSTEM and SOFTWARE hives were pulled out of the ISO's install.wim (index 1, EnterpriseS,
+# zh-CN, 19041.1288 vb_release servicing metadata on the LTSC 2021 media) with 7-Zip.  The run
+# below used an untouched copy at work\p6\pristine - a real offline hive, but extracted rather
+# than DISM-applied.
+#   dry-run  : 15 entries, 0 failures - every row resolved, no row dropped.
+#   inject   : mode=applied, 15 ok, 0 failures (work/p6/pristine-inject.json).
+#   read-back: the hive files were re-mounted and every value queried again by hand:
+#     DiagTrack 2->4  dmwappushservice 3->4  SysMain 2->4  WSearch 2->4  Spooler 2->3
+#     MapsBroker 2->4  WMPNetworkSvc 3->4  lfsvc 3->4  PcaSvc 3->3
+#     WaitToKillServiceTimeout 5000->2000  HiberbootEnabled 1->0  HibernateEnabled absent->0
+#     AllowTelemetry absent->0  DoNotShowFeedbackNotifications absent->1  DODownloadMode absent->0
+# All nine service names exist in this image, so no service row is a guess.  The SYSTEM hive
+# has exactly one control set (ControlSet001, Select\Current = 1), so @CS expands to that one
+# set here - on an image that has been through an upgrade, ControlSet002 can exist and the same
+# rows then cover it too, which is why @CS is used instead of a literal name.
+# As a negative control, an invented service name injected into a copy of the hive
+# (work\p6\ctl.tsv) is reported "absent before the write" while DiagTrack in the same run is ok.
+# What this does NOT prove: file replacement, driver injection, or Setup behaviour on the
+# board - those are separate items in the P6 list.
+# Re-run these three commands after any change to the row set:
+#   winject inject --root <applied-19044> --plan plans\ltsc-2021.plan.tsv --dry-run
+#   winject inject --root <applied-19044> --plan plans\ltsc-2021.plan.tsv --report out\ltsc-report.json
+#   winject verify --root <applied-19044> --plan plans\ltsc-2021.plan.tsv
+
+# --- telemetry and feedback, policy path honored by Enterprise/IoT Enterprise ---
+key	SOFTWARE	Policies\Microsoft\Windows\DataCollection	AllowTelemetry	dword	00000000
+key	SOFTWARE	Policies\Microsoft\Windows\DataCollection	DoNotShowFeedbackNotifications	dword	00000001
+
+# --- peer delivery saturates an old disk and a slow link ---
+key	SOFTWARE	Policies\Microsoft\Windows\DeliveryOptimization	DODownloadMode	dword	00000000
+
+# --- services that cost a spinning disk at boot ---
+service	DiagTrack	disabled
+service	dmwappushservice	disabled
+service	SysMain	disabled
+service	WSearch	disabled
+service	Spooler	demand
+service	MapsBroker	disabled
+service	WMPNetworkSvc	disabled
+service	lfsvc	disabled
+service	PcaSvc	demand
+
+# --- first-boot and shutdown behaviour on legacy firmware ---
+# HiberbootEnabled=0: Fast Startup writes an 8 GB hiberfil.sys and its hybrid shutdown
+# path is the usual cause of a legacy BIOS board forgetting USB keyboard init.
+key	SYSTEM	@CS\Control\Session Manager\Power	HiberbootEnabled	dword	00000000
+key	SYSTEM	@CS\Control\Power	HibernateEnabled	dword	00000000
+# Slow disk: do not wait 5 s per service on logoff.
+key	SYSTEM	@CS\Control	WaitToKillServiceTimeout	sz	2000
+# Residual from the API audit (2026-12-27, docs/LEGACY-BUILD-PLAN.md P6): every imported (DLL,
+# function) pair of the five upstream binaries - static and delay-loaded alike - now exists on the
+# 19044 code base except one name in one released binary, and the check runs against this image's
+# own files rather than a third-party export dump (tools/api-resolve.py + 7z reading install.wim):
+# install.wim index 1 ships System32\comctl32.dll with 421 exports / 119 named - it DOES have
+# SetWindowSubclass (410), RemoveWindowSubclass (412) and ordinal 411 (unnamed, real RVA), and it
+# has NO TaskDialog* name at all (345 is a null slot).  Argus - released and rebuilt alike -
+# imports only those four names plus ordinal 411, so it is satisfied by v5.82 itself.  Arke is the
+# one asymmetry, and it belongs to the *released* binary: explorer.exe imports
+# comctl32!TaskDialogIndirect by name, which only the Common-Controls 6.0 side-by-side assembly
+# provides, while our baseline rebuild never references that name at all (it only delay-loads
+# comctl32 for DefSubclassProc, which v5.82 exports).  Keep the
+# amd64_microsoft.windows.common-controls v6 package regardless: it is what the shipped explorer.exe
+# needs, the media already carries it, and a component-stripped LTSC build breaks that binary with
+# STATUS_ENTRYPOINT_NOT_FOUND at process start - no offline registry row in this plan can fix a
+# missing assembly.

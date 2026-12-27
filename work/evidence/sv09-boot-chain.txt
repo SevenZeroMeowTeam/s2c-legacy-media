@@ -1,0 +1,222 @@
+# isa-check evidence: sv09-boot-chain
+# source SV09 build 29716 boot.wim index 2, staged at F:/s2c/media/sources/boot.wim
+# scanner tools/isa-check.py sha256 513a4e13513627497eba31bbfd31b7b245625733ddce004fecc120ed6b5b3a91
+# command python -I tools/isa-check.py --json <this file> <the files listed below>
+# each row below is one scanned binary; sizes and hashes identify it on the media
+## F:/s2c/sv09-boot/Windows/System32/winload.efi
+#   size 3815672 sha256 ad845c918263c1dc6a30658d2885806d0c8304d78f220076ec51570417f7ef28
+#   arch x64 functions 6760 cpuid_sites 55 cpuid_functions 31 reachable 277 resyncs 11 truncated False outside_table 17
+#   BMI1/BMI2             898  reachable_from_cpuid      0
+#   AVX/AVX2              366  reachable_from_cpuid      0
+#   AES-NI                329  reachable_from_cpuid      0
+#   SSSE3                  93  reachable_from_cpuid      0
+#   PCLMULQDQ              78  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   TZCNT->BSF alias       18  reachable_from_cpuid      0
+#   SSE4.2                 16  reachable_from_cpuid      6
+#   XSAVE family            7  reachable_from_cpuid      0
+#   RDRAND/RDSEED           4  reachable_from_cpuid      0
+#   SSE4.1                  1  reachable_from_cpuid      0
+#   fault_total 1841 ungated_total 1835
+## F:/s2c/sv09-boot/Windows/System32/winload.exe
+#   size 2294104 sha256 b7f6f0588796bf0c7fdf52742b476f90fa898de1dd568b70042cb8d1458ce1ef
+#   arch x64 functions 3979 cpuid_sites 58 cpuid_functions 32 reachable 204 resyncs 22 truncated False outside_table 15
+#   BMI1/BMI2             898  reachable_from_cpuid      0
+#   AVX/AVX2              366  reachable_from_cpuid      0
+#   AES-NI                329  reachable_from_cpuid      0
+#   SSSE3                  93  reachable_from_cpuid      0
+#   PCLMULQDQ              78  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   SSE4.2                 16  reachable_from_cpuid      6
+#   XSAVE family            7  reachable_from_cpuid      0
+#   RDRAND/RDSEED           3  reachable_from_cpuid      0
+#   SSE4.1                  1  reachable_from_cpuid      0
+#   fault_total 1840 ungated_total 1834
+## F:/s2c/sv09-boot/Windows/System32/hal.dll
+#   size 30888 sha256 000edb62ccbebea5fb930b0eeda04981b33fdd7209501b83920af3babca50668
+#   arch x64 functions 0 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/ci.dll
+#   size 1212912 sha256 78d99bc35022a5cdcc5e9f8fda727a1ebfb147d2381597534a79439f5378cf5f
+#   arch x64 functions 2683 cpuid_sites 9 cpuid_functions 2 reachable 2 resyncs 4 truncated False outside_table 0
+#   BMI1/BMI2            1259  reachable_from_cpuid      0
+#   AVX/AVX2              412  reachable_from_cpuid      0
+#   SSSE3                  56  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   XSAVE family            2  reachable_from_cpuid      0
+#   fault_total 1783 ungated_total 1783
+## F:/s2c/sv09-boot/Windows/System32/smss.exe
+#   size 225400 sha256 d67f393cf8fdb4e4e2ec228cddf15c3ad498c3da0dd9962a7e73212709a82326
+#   arch x64 functions 353 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 24 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/csrss.exe
+#   size 39456 sha256 654f0c8780106f52e65a662be6c4d35be095e3b55258c0b0834d6f22e4768a07
+#   arch x64 functions 6 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/wininit.exe
+#   size 803880 sha256 053f47d83649bb33832423025b8946652c09b1aaaa808ea6531597760b08a809
+#   arch x64 functions 1540 cpuid_sites 6 cpuid_functions 1 reachable 1 resyncs 0 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/services.exe
+#   size 890656 sha256 d941860812dfeed7ffdb60cdcac89b861cea4b071622001796ad4a3a5728efff
+#   arch x64 functions 1965 cpuid_sites 9 cpuid_functions 2 reachable 2 resyncs 0 truncated False outside_table 7
+#   AVX/AVX2              192  reachable_from_cpuid      0
+#   XSAVE family            2  reachable_from_cpuid      0
+#   SSE4.2                  2  reachable_from_cpuid      0
+#   SSE4.1                  1  reachable_from_cpuid      0
+#   fault_total 195 ungated_total 195
+## F:/s2c/sv09-boot/Windows/System32/lsm.dll
+#   size 1024000 sha256 09da899e657c0d6e2f2d00ed41267eba0266ea0ceed359e77b2ea91f1f44b716
+#   arch x64 functions 2222 cpuid_sites 6 cpuid_functions 1 reachable 1 resyncs 10 truncated False outside_table 15
+#   AVX/AVX2              190  reachable_from_cpuid      0
+#   TZCNT->BSF alias       11  reachable_from_cpuid      0
+#   SSE4.1                  2  reachable_from_cpuid      0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 192 ungated_total 192
+## F:/s2c/sv09-boot/Windows/System32/svchost.exe
+#   size 93168 sha256 e0d183381886f4689ca633cf8fe22e85cdaec5f912959463c298c2c75bc31af5
+#   arch x64 functions 174 cpuid_sites 6 cpuid_functions 1 reachable 1 resyncs 2 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/wimgapi.dll
+#   size 882832 sha256 1e0b95b14b39fc2e82616f6be34aefe4416115571a645374a8bf159b711484a9
+#   arch x64 functions 1916 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 184 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/ntdll.dll
+#   size 2531048 sha256 5777f04375877dbdcdad76a9b1a135f044ea09da8830dd768daf8119dcad0851
+#   arch x64 functions 5685 cpuid_sites 7 cpuid_functions 2 reachable 457 resyncs 100 truncated False outside_table 52
+#   TZCNT->BSF alias      150  reachable_from_cpuid      0
+#   AVX/AVX2              126  reachable_from_cpuid      0
+#   AVX-512                47  reachable_from_cpuid      0
+#   BMI1/BMI2              30  reachable_from_cpuid      0
+#   SSE4.2                 26  reachable_from_cpuid      0
+#   PCLMULQDQ              20  reachable_from_cpuid      0
+#   XSAVE family            8  reachable_from_cpuid      0
+#   SSSE3                   3  reachable_from_cpuid      0
+#   RDRAND/RDSEED           2  reachable_from_cpuid      0
+#   SSE4.1                  2  reachable_from_cpuid      0
+#   fault_total 256 ungated_total 256
+## F:/s2c/sv09-boot/Windows/System32/kernelbase.dll
+#   size 4295408 sha256 b7a4763f5739f827871e17894b085de3bd39f3631b937763394513b53ea66673
+#   arch x64 functions 6368 cpuid_sites 4 cpuid_functions 3 reachable 4 resyncs 157 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/bcrypt.dll
+#   size 188200 sha256 605c5e283b8bc492a6cdf8b46ee452456b6a6fa64a987d6bc89a91ac5349c7b9
+#   arch x64 functions 346 cpuid_sites 6 cpuid_functions 1 reachable 1 resyncs 46 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/ntoskrnl.exe
+#   size 13760680 sha256 140198d798a23fe27d572323fd488d4828ee6a97dd224229f2e8e7eff9fcf0b7
+#   arch x64 functions 40866 cpuid_sites 239 cpuid_functions 110 reachable 1633 resyncs 16887 truncated False outside_table 11
+#   BMI1/BMI2            1271  reachable_from_cpuid      0
+#   AVX/AVX2              370  reachable_from_cpuid      0
+#   TZCNT->BSF alias      136  reachable_from_cpuid      0
+#   SSSE3                  90  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   AES-NI                 41  reachable_from_cpuid      0
+#   XSAVE family           29  reachable_from_cpuid      0
+#   SSE4.2                 26  reachable_from_cpuid      3
+#   PCLMULQDQ              20  reachable_from_cpuid      0
+#   SSE4.1                 11  reachable_from_cpuid      1
+#   AVX-512                 7  reachable_from_cpuid      0
+#   RDRAND/RDSEED           1  reachable_from_cpuid      0
+#   fault_total 1893 ungated_total 1889
+## F:/s2c/sv09-boot/Windows/System32/win32k.sys
+#   size 821392 sha256 eeec2f4f0a67ce9d8713788d69bd3da37594fa18bf84821a5621711eaee8e9ef
+#   arch x64 functions 4921 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/win32kbase.sys
+#   size 3330048 sha256 c48607e035a6c3842629ef9d549b2e3d51a16e8abf8129804d3dfbdbe862913f
+#   arch x64 functions 9460 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 2 truncated False outside_table 0
+#   SSE4.2                  5  reachable_from_cpuid      0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 5 ungated_total 5
+## F:/s2c/sv09-boot/Windows/System32/win32kfull.sys
+#   size 4390912 sha256 7773efa5328bc36bc1dfad22dac2eaf6a8dfa12bd8e1f4c2a070f1d589ffa1e4
+#   arch x64 functions 10605 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 2 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/user32.dll
+#   size 1940144 sha256 2e90c930aebcdc77e964e2010a73b5aab603a46f27f1dd22223045442f3305c2
+#   arch x64 functions 2829 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 148 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/gdi32.dll
+#   size 208840 sha256 b342859e0f3291354dfa2d72c1d502041270a9f614b70ff8dc9899cd7f262639
+#   arch x64 functions 420 cpuid_sites 6 cpuid_functions 1 reachable 1 resyncs 0 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/ntfs.sys
+#   size 3840160 sha256 d57b84aa66f3ab614883b7924100f8a7ec53875ddadc6454a678b95058867415
+#   arch x64 functions 5112 cpuid_sites 12 cpuid_functions 8 reachable 9 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/cng.sys
+#   size 1002184 sha256 010b7651220b0f05524da59025b4620daba6a61f4de158b03f8c7080efbb6082
+#   arch x64 functions 2219 cpuid_sites 9 cpuid_functions 2 reachable 2 resyncs 2 truncated False outside_table 0
+#   AVX/AVX2             1621  reachable_from_cpuid      0
+#   BMI1/BMI2            1259  reachable_from_cpuid      0
+#   AES-NI                464  reachable_from_cpuid      0
+#   SSSE3                 211  reachable_from_cpuid      0
+#   PCLMULQDQ             123  reachable_from_cpuid      0
+#   AVX+AES               112  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   RDRAND/RDSEED           2  reachable_from_cpuid      0
+#   XSAVE family            2  reachable_from_cpuid      0
+#   fault_total 3848 ungated_total 3848
+## F:/s2c/sv09-boot/Windows/System32/Drivers/disk.sys
+#   size 141480 sha256 8259bde69eeed3fcf237c799fe368708a41b8a4e840791f9f57057da23392375
+#   arch x64 functions 253 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 6 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/partmgr.sys
+#   size 223392 sha256 87dcc18774577edb16875434d30d09460a297f8d4eea6b59eaa179a721dc7c87
+#   arch x64 functions 483 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 2 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/classpnp.sys
+#   size 522408 sha256 d4933df39fc6a43e539ba95c57a3a648bc47a9cc483538a687931141e84cd6bb
+#   arch x64 functions 900 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/storahci.sys
+#   size 239776 sha256 29af376efb32fbf360a6c5c2ab0f8cb83c4e128b6d58c4fbbbab8ba2fcf563ac
+#   arch x64 functions 614 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/ataport.sys
+#   size 280744 sha256 47a00b1e1e9b91e525e14ec88d31620a5629f8fbabfd8573cc2209aa8797a660
+#   arch x64 functions 809 cpuid_sites 7 cpuid_functions 4 reachable 4 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/usbport.sys
+#   size 522408 sha256 97e3e78b2919334a2991644f34ef9c2e40d6199343392103dd425bcf1b388787
+#   arch x64 functions 1068 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/usbstor.sys
+#   size 207016 sha256 178a4f3265ff9b2b8257adf73ebe61a0def5a78be7c1694cfd2d9e9fdcde2115
+#   arch x64 functions 457 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/usbehci.sys
+#   size 133288 sha256 d25f8e6b836c2fbda2d01ea1ce38c244a0c9c0e4939455107d7a0cd71870583a
+#   arch x64 functions 310 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/usbhub.sys
+#   size 559272 sha256 343cc88f32baab60512282c5284c6d81f7887edfe8f53749b40d0be4a22c7dc7
+#   arch x64 functions 1050 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 6 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/volmgr.sys
+#   size 133288 sha256 6f48dfc7f115ed636927ce2184bec296461e9cce20db60dcef757e71a2eea870
+#   arch x64 functions 305 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 4 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/sv09-boot/Windows/System32/Drivers/fltmgr.sys
+#   size 637096 sha256 6ad90429057311ff7f98e29e4ad4a4c4f771de6d92d4ddbac6a266122344d7b6
+#   arch x64 functions 2252 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 6 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0

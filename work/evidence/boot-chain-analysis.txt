@@ -1,0 +1,179 @@
+== 19044-boot-chain ==
+  winload.efi      faults  666  cpuid_sites  28 in 16 functions  resyncs    52
+      AVX/AVX2        398 in    1 functions (  1 of them unreached), addresses one function only
+      AES-NI          155 in   10 functions ( 10 of them unreached), addresses 0x108d44..0x10b324
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            38 in    5 functions (  5 of them unreached), addresses 0x103ab0..0x10aa2c
+      PCLMULQDQ        10 in    2 functions (  2 of them unreached), addresses 0x109830..0x109980
+      SSE4.2            6 in    1 functions (  0 of them unreached), addresses one function only
+      RDRAND/RDSEED     3 in    3 functions (  3 of them unreached), addresses 0xbd434..0x1004b8
+      SSSE3 shares a function with AVX/AES in 1 functions, alone in 4
+        alone: 0x103ab0 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        alone: 0x105cb8 {'SSSE3': 4} reached=False
+        alone: 0x109830 {'SSSE3': 1, 'PCLMULQDQ': 4} reached=False
+        e.g.  0x103b1f  660f38000d68  pshufb xmm1, xmmword ptr [rip + 0x94968]
+        e.g.  0x103b28  660f38001d5f  pshufb xmm3, xmmword ptr [rip + 0x9495f]
+  winload.exe      faults  666  cpuid_sites  30 in 16 functions  resyncs    45
+      AVX/AVX2        398 in    1 functions (  1 of them unreached), addresses one function only
+      AES-NI          155 in   10 functions ( 10 of them unreached), addresses 0xe66bc..0xe8f9c
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            38 in    5 functions (  5 of them unreached), addresses 0xe17d8..0xe86a4
+      PCLMULQDQ        10 in    2 functions (  2 of them unreached), addresses 0xe74a8..0xe75f8
+      SSE4.2            6 in    1 functions (  0 of them unreached), addresses one function only
+      RDRAND/RDSEED     3 in    3 functions (  3 of them unreached), addresses 0x9b59c..0xde1e0
+      SSSE3 shares a function with AVX/AES in 1 functions, alone in 4
+        alone: 0xe17d8 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        alone: 0xe39e0 {'SSSE3': 4} reached=False
+        alone: 0xe74a8 {'SSSE3': 1, 'PCLMULQDQ': 4} reached=False
+        e.g.  0xe1847  660f38000d30  pshufb xmm1, xmmword ptr [rip + 0x78830]
+        e.g.  0xe1850  660f38001d27  pshufb xmm3, xmmword ptr [rip + 0x78827]
+  ci.dll           faults 1286  cpuid_sites   6 in  1 functions  resyncs     2
+      AVX/AVX2        398 in    1 functions (  1 of them unreached), addresses one function only
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            20 in    2 functions (  2 of them unreached), addresses 0x3e10..0x6a44
+      SSSE3 shares a function with AVX/AES in 0 functions, alone in 2
+        alone: 0x3e10 {'SSSE3': 4} reached=False
+        alone: 0x6a44 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        e.g.  0x3f7c  660f3800251b  pshufb xmm4, xmmword ptr [rip + 0x2da1b]
+        e.g.  0x3f99  660f38000dfe  pshufb xmm1, xmmword ptr [rip + 0x2d9fe]
+  ntdll.dll        faults    5  cpuid_sites   0 in  0 functions  resyncs     6
+      RDRAND/RDSEED     5 in    4 functions (  4 of them unreached), addresses 0xa448..0x43c90
+  ntoskrnl.exe     faults  479  cpuid_sites 147 in 84 functions  resyncs  9156
+      AVX/AVX2        399 in    1 functions (  1 of them unreached), addresses one function only
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            20 in    2 functions (  2 of them unreached), addresses 0x3e8bb4..0x3ea4bc
+      AVX-512           3 in    0 functions (  0 of them unreached), addresses -
+      RDRAND/RDSEED     1 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 0 functions, alone in 2
+        alone: 0x3e8bb4 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        alone: 0x3ea4bc {'SSSE3': 4} reached=False
+        e.g.  0x3e8c23  660f38000dd4  pshufb xmm1, xmmword ptr [rip - 0x3d962c]
+        e.g.  0x3e8c2c  660f38001dcb  pshufb xmm3, xmmword ptr [rip - 0x3d9635]
+  cng.sys          faults 1812  cpuid_sites   6 in  2 functions  resyncs     4
+      AVX/AVX2        727 in    2 functions (  2 of them unreached), addresses 0x7c304..0x7e74c
+      AES-NI          165 in   17 functions ( 17 of them unreached), addresses 0x2820..0x7d4e4
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            40 in    9 functions (  9 of them unreached), addresses 0x2690..0x7de50
+      PCLMULQDQ        10 in    3 functions (  3 of them unreached), addresses 0x2690..0x20034
+      RDRAND/RDSEED     2 in    2 functions (  2 of them unreached), addresses 0x6038..0x48352
+      SSSE3 shares a function with AVX/AES in 3 functions, alone in 6
+        alone: 0x2690 {'SSSE3': 1, 'PCLMULQDQ': 4} reached=False
+        alone: 0x1feee {'SSSE3': 1, 'PCLMULQDQ': 3} reached=False
+        alone: 0x20034 {'SSSE3': 1, 'PCLMULQDQ': 3} reached=False
+        e.g.  0x26a5  660f38003d82  pshufb xmm7, xmmword ptr [rip + 0x92482]
+        e.g.  0x2898  66450f3800d3  pshufb xmm10, xmm11
+
+== sv09-boot-chain ==
+  winload.efi      faults 1841  cpuid_sites  55 in 31 functions  resyncs    11
+      AVX/AVX2        366 in    1 functions (  1 of them unreached), addresses one function only
+      AES-NI          329 in   12 functions ( 12 of them unreached), addresses 0x286bfc..0x28d910
+      SSSE3            93 in    8 functions (  8 of them unreached), addresses 0x213734..0x28d910
+      PCLMULQDQ        78 in    4 functions (  4 of them unreached), addresses 0x27ace8..0x28d910
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSE4.2           16 in    3 functions (  2 of them unreached), addresses 0x24e340..0x2f6fe4
+      RDRAND/RDSEED     4 in    4 functions (  4 of them unreached), addresses 0x1490f8..0x27c118
+      SSE4.1            1 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 3 functions, alone in 5
+        alone: 0x213734 {'SSSE3': 1} reached=False
+        alone: 0x27ace8 {'SSSE3': 1, 'PCLMULQDQ': 15} reached=False
+        alone: 0x280f58 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        e.g.  0x21394e  660f380084c1  pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x33d770]
+        e.g.  0x27add8  660f38003d8f  pshufb xmm7, xmmword ptr [rip + 0xe288f]
+  winload.exe      faults 1840  cpuid_sites  58 in 32 functions  resyncs    22
+      AVX/AVX2        366 in    1 functions (  1 of them unreached), addresses one function only
+      AES-NI          329 in   12 functions ( 12 of them unreached), addresses 0x166ec4..0x16ee6c
+      SSSE3            93 in    8 functions (  8 of them unreached), addresses 0xfd620..0x16ee6c
+      PCLMULQDQ        78 in    4 functions (  4 of them unreached), addresses 0x15a7d8..0x16ee6c
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSE4.2           16 in    3 functions (  2 of them unreached), addresses 0x12815c..0x1bd004
+      RDRAND/RDSEED     3 in    3 functions (  3 of them unreached), addresses 0xe5a3c..0x15c348
+      SSE4.1            1 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 3 functions, alone in 5
+        alone: 0xfd620 {'SSSE3': 1} reached=False
+        alone: 0x15a7d8 {'SSSE3': 1, 'PCLMULQDQ': 15} reached=False
+        alone: 0x161508 {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        e.g.  0xfd83a  660f380084c1  pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x1ea340]
+        e.g.  0x15a8c8  660f38003d0f  pshufb xmm7, xmmword ptr [rip + 0xab20f]
+  ci.dll           faults 1783  cpuid_sites   9 in  2 functions  resyncs     4
+      AVX/AVX2        412 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            56 in    3 functions (  3 of them unreached), addresses 0x325b..0x12b80
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 0 functions, alone in 3
+        alone: 0x325b {'SSSE3': 4} reached=False
+        alone: 0x4a4d {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        alone: 0x12b80 {'SSSE3': 36, 'BMI1/BMI2': 336} reached=False
+        e.g.  0x3294  66410f3800e4  pshufb xmm4, xmm12
+        e.g.  0x32ae  66410f3800cc  pshufb xmm1, xmm12
+  services.exe     faults  195  cpuid_sites   9 in  2 functions  resyncs     0
+      AVX/AVX2        192 in    4 functions (  4 of them unreached), addresses 0x4cbc0..0x9b920
+      SSE4.2            2 in    0 functions (  0 of them unreached), addresses -
+      SSE4.1            1 in    0 functions (  0 of them unreached), addresses -
+  lsm.dll          faults  192  cpuid_sites   6 in  1 functions  resyncs    10
+      AVX/AVX2        190 in    5 functions (  5 of them unreached), addresses 0x4e1b4..0x676c0
+      SSE4.1            2 in    1 functions (  1 of them unreached), addresses one function only
+  ntdll.dll        faults  256  cpuid_sites   7 in  2 functions  resyncs   100
+      AVX/AVX2        126 in    6 functions (  6 of them unreached), addresses 0xf54b4..0x170ec0
+      AVX-512          47 in    1 functions (  1 of them unreached), addresses one function only
+      SSE4.2           26 in    5 functions (  5 of them unreached), addresses 0x102c40..0x15e390
+      PCLMULQDQ        20 in    0 functions (  0 of them unreached), addresses -
+      SSSE3             3 in    2 functions (  2 of them unreached), addresses 0x15b7a0..0x161db8
+      SSE4.1            2 in    1 functions (  1 of them unreached), addresses one function only
+      RDRAND/RDSEED     2 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 0 functions, alone in 2
+        alone: 0x15b7a0 {'SSSE3': 1} reached=False
+        alone: 0x161db8 {'SSSE3': 2} reached=False
+        e.g.  0x15b9bc  660f380084c1  pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x19dba0]
+        e.g.  0x161e80  660f38041587  pmaddubsw xmm2, xmmword ptr [rip + 0x3f487]
+  ntoskrnl.exe     faults 1893  cpuid_sites 239 in 110 functions  resyncs 16887
+      AVX/AVX2        370 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3            90 in   11 functions ( 11 of them unreached), addresses 0x38c643..0x7052f4
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      AES-NI           41 in    4 functions (  4 of them unreached), addresses 0x589d54..0x58a2ac
+      SSE4.2           26 in    8 functions (  7 of them unreached), addresses 0x4757f0..0x6403d8
+      PCLMULQDQ        20 in    1 functions (  1 of them unreached), addresses one function only
+      SSE4.1           11 in    4 functions (  3 of them unreached), addresses 0x41dcc4..0x60d6c8
+      AVX-512           7 in    0 functions (  0 of them unreached), addresses -
+      RDRAND/RDSEED     1 in    1 functions (  1 of them unreached), addresses one function only
+      SSSE3 shares a function with AVX/AES in 1 functions, alone in 10
+        alone: 0x38c643 {'SSSE3': 1} reached=False
+        alone: 0x566b3c {'SSSE3': 16, 'SHA-NI': 56} reached=False
+        alone: 0x5685b8 {'SSSE3': 4} reached=False
+        e.g.  0x38c839  660f380084ca  pshufb xmm0, xmmword ptr [rdx + rcx*8 + 0x3b890]
+        e.g.  0x566b91  660f38000d66  pshufb xmm1, xmmword ptr [rip - 0x54289a]
+  cng.sys          faults 3848  cpuid_sites   9 in  2 functions  resyncs     2
+      AVX/AVX2       1621 in    6 functions (  6 of them unreached), addresses 0x127e0..0xa6574
+      AES-NI          464 in   23 functions ( 23 of them unreached), addresses 0x12ef8..0xaf450
+      SSSE3           211 in   26 functions ( 26 of them unreached), addresses 0x2e40..0x978cc
+      PCLMULQDQ       123 in    9 functions (  9 of them unreached), addresses 0x1a0f0..0x41580
+      SHA-NI           56 in    1 functions (  1 of them unreached), addresses one function only
+      RDRAND/RDSEED     2 in    2 functions (  2 of them unreached), addresses 0x37d18..0x37d9c
+      SSSE3 shares a function with AVX/AES in 10 functions, alone in 16
+        alone: 0x2e40 {'SSSE3': 2} reached=False
+        alone: 0x3e60 {'SSSE3': 6} reached=False
+        alone: 0x6f70 {'SSSE3': 7} reached=False
+        e.g.  0x3110  660f3800f2  pshufb xmm6, xmm2
+        e.g.  0x3115  660f3800da  pshufb xmm3, xmm2
+
+== what the two bases differ on ==
+  ataport.sys      XSAVE family 0->1
+  bcrypt.dll       XSAVE family 0->1
+  ci.dll           BMI1/BMI2 812->1259, SSSE3 20->56, AVX/AVX2 398->412, XSAVE family 1->2
+  classpnp.sys     XSAVE family 0->1
+  cng.sys          AVX/AVX2 727->1621, BMI1/BMI2 812->1259, AES-NI 165->464, SSSE3 40->211, PCLMULQDQ 10->123, AVX+AES 0->112, XSAVE family 1->2
+  disk.sys         XSAVE family 0->1
+  fltmgr.sys       XSAVE family 0->1
+  lsm.dll          AVX/AVX2 0->190, TZCNT->BSF alias 0->11, SSE4.1 0->2, XSAVE family 0->1
+  ntdll.dll        TZCNT->BSF alias 0->150, AVX/AVX2 0->126, AVX-512 0->47, BMI1/BMI2 0->30, SSE4.2 0->26, PCLMULQDQ 0->20, RDRAND/RDSEED 5->2, SSSE3 0->3, XSAVE family 6->8, SSE4.1 0->2
+  ntfs.sys         XSAVE family 0->1
+  ntoskrnl.exe     BMI1/BMI2 0->1271, TZCNT->BSF alias 0->136, SSSE3 20->90, AES-NI 0->41, AVX/AVX2 399->370, SSE4.2 0->26, PCLMULQDQ 0->20, SSE4.1 0->11, XSAVE family 20->29, AVX-512 3->7
+  partmgr.sys      XSAVE family 0->1
+  services.exe     AVX/AVX2 0->192, XSAVE family 0->2, SSE4.2 0->2, SSE4.1 0->1
+  storahci.sys     XSAVE family 0->1
+  svchost.exe      XSAVE family 0->1
+  usbehci.sys      XSAVE family 0->1
+  usbhub.sys       XSAVE family 0->1
+  usbport.sys      XSAVE family 0->1
+  usbstor.sys      XSAVE family 0->1
+  volmgr.sys       XSAVE family 0->1
+  winload.efi      BMI1/BMI2 0->898, AES-NI 155->329, PCLMULQDQ 10->78, SSSE3 38->93, AVX/AVX2 398->366, TZCNT->BSF alias 0->18, SSE4.2 6->16, RDRAND/RDSEED 3->4, XSAVE family 6->7, SSE4.1 0->1
+  winload.exe      BMI1/BMI2 0->898, AES-NI 155->329, PCLMULQDQ 10->78, SSSE3 38->93, AVX/AVX2 398->366, SSE4.2 6->16, XSAVE family 6->7, SSE4.1 0->1

@@ -1,0 +1,22 @@
+# Legacy mainboard enablement for the S2C SV09 install image.
+#
+# Windows 11 checks the hardware twice: once inside WinPE (first phase, reads the
+# PE hive - see plans/legacy-bypass.plan.tsv applied to boot.wim) and once from the
+# installed OS during the second phase, which reads Setup\LabConfig from the hive of
+# the system that is running. Carrying the same values in the install image covers the
+# second phase, so an unpatched medium can still finish the install on an unsupported board.
+#
+# Verified against the applied tree (F:\s2c\img) rather than assumed:
+#   - ControlSet001 only, Select\Current = 1
+#   - storahci, iaStorAVC, iastorv, amdsata, nvraid, atapi, pciide already Start = 0
+#   - no DeviceGuard/HVCI keys present
+#   - SysMain, WSearch, DiagTrack, luafv already Start = 4
+#   - Power\HiberbootEnabled already 0, ClearPageFileAtShutdown already 0
+#   - OOBE\BypassNRO already 1, so no network is required at first sign-in
+# so none of those need injecting; only LabConfig is missing.
+
+key	SYSTEM	Setup\LabConfig	BypassTPMCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassSecureBootCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassCPUCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassRAMCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassStorageCheck	dword	00000001

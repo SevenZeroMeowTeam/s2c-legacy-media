@@ -1,0 +1,93 @@
+== F:/s2c/ltsc-scan/setup.exe  (x64, 293176 bytes, .text 146432)
+   372 functions in .pdata, 934 direct call edges from 1276 call sites, 1 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/appraiser.dll  (x64, 1883976 bytes, .text 1338368, RT_CODE 2560)
+   2590 functions in .pdata, 8939 direct call edges from 16419 call sites, 36 CPUID sites in 24 functions
+   reachable from a CPUID function within 3 hops: 104 functions  {'0': 2, '1': 0, '2': 0, '3': 0}
+   SSSE3                  18  (12 reachable from CPUID)  would fault on K10
+        0x141991  660f3a0fe304     palignr xmm4, xmm3, 4
+        0x141997  660f3a0fda04     palignr xmm3, xmm2, 4
+        0x14199d  660f3a0fd104     palignr xmm2, xmm1, 4
+        0x1419a3  660f3a0fc804     palignr xmm1, xmm0, 4
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x148150  0f01d0           xgetbv
+   faulting instructions: 18 total, 6 NOT reachable from a CPUID function
+   8 resyncs after an undecodable byte
+   biggest unreachable faulting functions:
+               6 at 0x142d70  SSSE3 x6
+
+== F:/s2c/ltsc-scan/appraiserwc.dll  (x64, 1841192 bytes, .text 1302528, RT_CODE 2560)
+   2538 functions in .pdata, 8717 direct call edges from 15952 call sites, 36 CPUID sites in 24 functions
+   reachable from a CPUID function within 3 hops: 92 functions  {'0': 2, '1': 0, '2': 0, '3': 0}
+   SSSE3                  18  (12 reachable from CPUID)  would fault on K10
+        0x138d81  660f3a0fe304     palignr xmm4, xmm3, 4
+        0x138d87  660f3a0fda04     palignr xmm3, xmm2, 4
+        0x138d8d  660f3a0fd104     palignr xmm2, xmm1, 4
+        0x138d93  660f3a0fc804     palignr xmm1, xmm0, 4
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x13f150  0f01d0           xgetbv
+   faulting instructions: 18 total, 6 NOT reachable from a CPUID function
+   10 resyncs after an undecodable byte
+   biggest unreachable faulting functions:
+               6 at 0x13a160  SSSE3 x6
+
+== F:/s2c/ltsc-scan/setupcore.dll  (x64, 2344248 bytes, .text 1280000)
+   2714 functions in .pdata, 9062 direct call edges from 17090 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   21 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/winsetup.dll  (x64, 3689296 bytes, .text 2158592)
+   4075 functions in .pdata, 12854 direct call edges from 21177 call sites, 1 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   14 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/setupplatform.dll  (x64, 9573176 bytes, .text 5852672)
+   13212 functions in .pdata, 29738 direct call edges from 47874 call sites, 1 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   810 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/mediasetupuimgr.dll  (x64, 14033720 bytes, .text 386560)
+   1185 functions in .pdata, 2957 direct call edges from 5082 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/upgradeagent.dll  (x64, 3143992 bytes, .text 1431552)
+   4329 functions in .pdata, 7378 direct call edges from 10567 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/ltsc-scan/gatherosstate.exe  (x64, 1503000 bytes, .text 498688)
+   1437 functions in .pdata, 2135 direct call edges from 2502 call sites, 3 CPUID sites in 3 functions
+   reachable from a CPUID function within 3 hops: 3 functions  {'0': 0, '1': 0}
+   AVX/AVX2               70  (0 reachable from CPUID)  would fault on K10
+        0x2efe  c52df2fe         vpslld ymm15, ymm10, xmm6
+        0x3cb4  c5f56433         vpcmpgtb ymm6, ymm1, ymmword ptr [rbx]
+        0x473a  c50ded969a3ee9d8 vpaddsw ymm10, ymm14, ymmword ptr [rsi - 0x2
+        0x4bd6  c5e35a499e       vcvtsd2ss xmm1, xmm3, qword ptr [rcx - 0x62]
+   XSAVE family            4  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x5ff34  0fae36           xsaveopt ptr [rsi]
+        0x609f5  0fc71b           xrstors ptr [rbx]
+        0x63eea  0faeb68231e40f   xsaveopt ptr [rsi + 0xfe43182]
+        0x6b705  0fae6d8b         xrstor ptr [rbp - 0x75]
+   faulting instructions: 70 total, 70 NOT reachable from a CPUID function
+   30067 resyncs after an undecodable byte
+   13 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+               5 at 0x66848  AVX/AVX2 x5
+               2 at 0x6a6c8  AVX/AVX2 x2
+               2 at 0x64128  AVX/AVX2 x2
+               2 at 0x612dc  AVX/AVX2 x2
+               2 at 0x609c8  XSAVE family x1, AVX/AVX2 x1
+               2 at 0x5ee74  AVX/AVX2 x2
+               2 at 0x51a94  AVX/AVX2 x2
+               1 at 0x778d0  AVX/AVX2 x1
+
+json -> work\evidence\19044-setup-payload.json

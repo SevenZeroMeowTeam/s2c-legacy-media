@@ -1,0 +1,10 @@
+[package]
+name = "winject"
+version = "0.1.0"
+edition = "2021"
+description = "Offline Windows image customizer: apply, inject, patch hives, unattend, capture, verify"
+
+[dependencies]
+
+[profile.release]
+opt-level = 2
