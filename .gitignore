@@ -26,7 +26,7 @@ target-static/
 # --- scratch: everything under work/ is regenerable, except what we keep -----
 /work/*
 !/work/evidence/
-!/work/suite-32.txt
+!/work/suite-33.txt
 /out/
 *.bak
 *.bak2

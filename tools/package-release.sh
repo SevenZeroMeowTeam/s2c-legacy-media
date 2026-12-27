@@ -151,9 +151,15 @@ if [ -n "$REF" ]; then
 fi
 
 echo "=== hashes ==="
-( cd "$BIN" && find . -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$OUT/SHA256SUMS.txt" )
+# Paths carry the bin/ prefix, so one command works from wherever the archive lands: hashing from inside
+# bin/ wrote ./cpucheck.exe while SHA256SUMS.txt itself sat one level up, and the verification the notes tell
+# people to run - sha256sum -c SHA256SUMS.txt - failed on every line.  Then verify it for real, here, from the
+# package root; a checksum file nobody could check is a receipt, not a gate.
+( cd "$OUT" && find bin -type f -print0 | sort -z | xargs -0 -r sha256sum -b >"$OUT/SHA256SUMS.txt" )
 [ -s "$OUT/SHA256SUMS.txt" ] || fail "SHA256SUMS.txt came out empty"
 wc -l < "$OUT/SHA256SUMS.txt" | sed 's/^/  /;s/$/ files hashed/'
+( cd "$OUT" && sha256sum -c --quiet SHA256SUMS.txt ) || fail "SHA256SUMS.txt does not verify from the package root"
+note "SHA256SUMS.txt verifies from the package root"
 
 $PY - "$OUT" "$ROOT" "$GATES" <<'PYPY'
 import hashlib, json, os, subprocess, sys
