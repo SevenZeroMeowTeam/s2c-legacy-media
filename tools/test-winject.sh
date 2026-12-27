@@ -1370,6 +1370,31 @@ chk "the root README says what is deliberately not redistributed" \
 chk "the root README still lists the real board as the open question" 'grep -q 实板 "$RDM"'
 chk "images, upstream source and relay scripts stay out of version control" \
     'grep -q "^\*\.iso$" "$ROOT/.gitignore" && grep -q "^/upstream-source/$" "$ROOT/.gitignore" && grep -q "^/tools/s2c-" "$ROOT/.gitignore"'
+# The archive a stranger downloads is not the working directory the packager leaves behind.  gates/ holds the
+# cargo target dirs, so the first walk-everything zip shipped 6 MB of .pdb (with local build paths inside them)
+# next to the binaries that are the point of the archive.  Extract the zip snippet and run it on a fake out
+# dir, then read the namelist back - a grep on the script would not catch a wrong os.walk argument.
+ZIPSNIP="$WORK/zip-snip.py"
+sed -n '/^import os, sys, zipfile$/,/^PYPY$/p' "$PKG" | sed '$d' > "$ZIPSNIP"
+FAKE="$WORK/zipout"
+rm -rf "$FAKE"; mkdir -p "$FAKE/bin/plans" "$FAKE/gates/cpucheck-target/release"
+printf 'A\n' > "$FAKE/bin/cpucheck.exe"
+printf 'B\n' > "$FAKE/bin/winject.exe"
+printf 'C\n' > "$FAKE/bin/plans/legacy-image.plan.tsv"
+printf 'D\n' > "$FAKE/SHA256SUMS.txt"
+printf 'E\n' > "$FAKE/manifest.json"
+printf 'F\n' > "$FAKE/gates/cpucheck.map"
+printf 'G\n' > "$FAKE/gates/cpucheck-target/release/cpucheck.pdb"
+chk "the packager has exactly one zip snippet and the suite extracts it" \
+    '[ "$(grep -c "^import os, sys, zipfile$" "$PKG")" = 1 ] && [ -s "$ZIPSNIP" ]'
+python -I "$ZIPSNIP" "$(cygpath -w "$FAKE")" >"$WORK/zip-snip.log" 2>&1; zip_rc=$?
+python -I -c 'import sys,zipfile; [print(n) for n in sorted(zipfile.ZipFile(sys.argv[1]).namelist())]' \
+    "$(cygpath -w "$WORK/zipout.zip")" >"$WORK/zip-list.txt" 2>&1
+chk "the zip snippet runs on a fake out dir" '[ $zip_rc -eq 0 ] && [ -s "$WORK/zip-list.txt" ]'
+chk "the zip carries the binaries, plans, sums and manifest" \
+    'grep -q "^bin/cpucheck.exe$" "$WORK/zip-list.txt" && grep -q "^bin/winject.exe$" "$WORK/zip-list.txt" && grep -q "^bin/plans/legacy-image.plan.tsv$" "$WORK/zip-list.txt" && grep -q "^SHA256SUMS.txt$" "$WORK/zip-list.txt" && grep -q "^manifest.json$" "$WORK/zip-list.txt"'
+chk "the zip carries no debug symbols, no maps, no cargo target dir" \
+    '! grep -qE "gates/|\.pdb|\.map|cpucheck-target" "$WORK/zip-list.txt"'
 echo
 echo "== $pass passed, $fail failed =="
 [ "$fail" -eq 0 ]

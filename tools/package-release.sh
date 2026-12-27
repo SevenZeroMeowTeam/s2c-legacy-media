@@ -191,17 +191,20 @@ json.dump({'generated_from': rev, 'rustc': subprocess.run(
 print('  manifest.json: %d artifacts' % len(arts))
 PYPY
 
+# What a stranger downloads.  gates/ stays on the build machine: it holds the cargo target directories, so
+# zipping it would ship several MB of .pdb debug symbols (full local paths inside them) next to the binaries
+# that are the point of the archive.  manifest.json still carries the gate output verbatim.
 $PY - "$OUT" <<'PYPY'
 import os, sys, zipfile
 out = sys.argv[1]
 zip_path = out.rstrip('/\\') + '.zip'
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
-    for base, _d, files in os.walk(out):
+    for base, _d, files in os.walk(os.path.join(out, 'bin')):
         for name in sorted(files):
             p = os.path.join(base, name)
-            if os.path.abspath(os.path.dirname(p)) == os.path.abspath(out) and name.endswith('.zip'):
-                continue
             z.write(p, os.path.relpath(p, out))
+    for name in ('SHA256SUMS.txt', 'manifest.json'):
+        z.write(os.path.join(out, name), name)
 print('  wrote %s (%d bytes)' % (zip_path, os.path.getsize(zip_path)))
 PYPY
 
