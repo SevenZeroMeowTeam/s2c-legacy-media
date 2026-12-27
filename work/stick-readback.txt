@@ -1,0 +1,4 @@
+volume V: fs=FAT32 label=S2C-LEGACY size=7985954816 free=2943856640 health=Healthy
+files=913 bytes=5039579047
+manifest written: 913 lines
+mbr: sig=55aa active=80 partType=0c startLba=2048 sectors=15630336 codeBytesNonZero=379

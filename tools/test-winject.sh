@@ -1407,6 +1407,166 @@ chk "the packager writes that layout and refuses a list it cannot verify" \
     'grep -q "find bin -type f" "$PKG" && grep -q "sha256sum -c --quiet SHA256SUMS.txt" "$PKG" && grep -q "does not verify from the package root" "$PKG"'
 chk "the root README points at the checksum file where it actually is" \
     'grep -q "dist/SHA256SUMS.txt" "$RDM" && ! grep -q "dist/bin/SHA256SUMS.txt" "$RDM"'
+
+MU="$ROOT/tools/make-usb.cmd"
+STM="$ROOT/tools/stage-ltsc-media.sh"
+AULT="$ROOT/tools/autounattend-ltsc.xml"
+MRTL="$ROOT/tools/MEDIA-README-ltsc.txt"
+
+echo
+echo "=== 25. the 19044 route: staging script, answer file, stick writer ==="
+# The LTSC stick is the branch that does NOT patch anything, so its gate is the opposite of the SV09
+# one: the writer must accept a pristine install.wim by name (it used to bail unless install-custom.*
+# existed) and the stager must prove the image still matches the ISO byte for byte.
+musb() { # <stage dir> <fs> -> musb_rc, musb_out; "9" answers the confirmation so nothing is ever written
+  musb_out="$(echo 9 | cmd //c "$(cygpath -w "$MU")" 3 "$2" "$(cygpath -w "$1")" 2>&1)"
+  musb_rc=$?
+}
+base_stage() { # <dir> - everything make-usb.cmd needs except the install image
+  rm -rf "$1"; mkdir -p "$1/boot" "$1/sources"
+  printf 'M' > "$1/bootmgr"; printf 'B' > "$1/boot/bcd"; printf 'S' > "$1/boot/boot.sdi"
+  printf 'W' > "$1/sources/boot.wim"; printf 'L' > "$1/legacy-install.cmd"
+}
+S_NONE="$(mktemp -d "$WORK/usb-none.XXXX")"; base_stage "$S_NONE"
+musb "$S_NONE" FAT32
+chk "make-usb.cmd refuses a tree with no install image (rc 3)" \
+    '[ $musb_rc -eq 3 ] && grep -q "is not a staged media folder" <<<"$musb_out"'
+chk "the refusal lists every image name it accepts, including install.wim" \
+    'grep -q "install.wim or install.esd" <<<"$musb_out" && grep -q "install-custom.wim" <<<"$musb_out"'
+S_WIM="$(mktemp -d "$WORK/usb-wim.XXXX")"; base_stage "$S_WIM"
+head -c 2048 /dev/zero > "$S_WIM/sources/install.wim"
+musb "$S_WIM" FAT32
+chk "a pristine sources\\install.wim counts as an install image (reaches the confirmation, rc 2)" \
+    '[ $musb_rc -eq 2 ] && grep -q "Aborted, nothing was written" <<<"$musb_out"'
+chk "the writer reports the image it found and its measured size" \
+    'grep -q "Install image  : .*install.wim (2048 bytes)" <<<"$musb_out"'
+S_SMALL="$(mktemp -d "$WORK/usb-small.XXXX")"; base_stage "$S_SMALL"
+printf 'X' > "$S_SMALL/sources/install-custom.wim"
+musb "$S_SMALL" FAT32
+chk "a single install image under 4 GiB is allowed on FAT32 (no more name-based bail)" \
+    '[ $musb_rc -eq 2 ] && grep -q "Aborted, nothing was written" <<<"$musb_out"'
+S_BIG="$(mktemp -d "$WORK/usb-big.XXXX")"; base_stage "$S_BIG"
+if cmd //c "fsutil file createnew $(cygpath -w "$S_BIG/sources/install.wim") 5000000000" >"$WORK/fsutil.log" 2>&1 \
+   && [ "$(stat -c %s "$S_BIG/sources/install.wim")" = "5000000000" ]; then
+  musb "$S_BIG" FAT32
+  chk "FAT32 with a 5 GB install image stops before touching the disk (rc 3)" \
+      '[ $musb_rc -eq 3 ] && grep -q "FAT32 stops at 4294967295" <<<"$musb_out" && ! grep -q "Aborted, nothing was written" <<<"$musb_out"'
+  musb "$S_BIG" NTFS
+  chk "the same tree is writable on NTFS (BIOS boot only)" \
+      '[ $musb_rc -eq 2 ] && grep -q "Aborted, nothing was written" <<<"$musb_out"'
+else
+  echo "NOTE  fsutil createnew failed, the over-4 GiB case is unpinned: $(cat "$WORK/fsutil.log" 2>/dev/null | head -2)"
+  chk "the suite still records that the over-4 GiB case could not be built" 'false'
+fi
+rm -rf "$S_NONE" "$S_WIM" "$S_SMALL" "$S_BIG"
+S_SWM="$(mktemp -d "$WORK/usb-swm.XXXX")"; base_stage "$S_SWM"
+printf 'P' > "$S_SWM/sources/install-custom.swm"; printf 'Q' > "$S_SWM/sources/install-custom2.swm"
+musb "$S_SWM" FAT32
+chk "the SV09 split set still stages on FAT32" \
+    '[ $musb_rc -eq 2 ] && grep -q "install-custom.swm" <<<"$musb_out"'
+S_NOLG="$(mktemp -d "$WORK/usb-nolg.XXXX")"; base_stage "$S_NOLG"
+printf 'I' > "$S_NOLG/sources/install.wim"; rm -f "$S_NOLG/legacy-install.cmd"
+musb "$S_NOLG" FAT32
+chk "a tree without legacy-install.cmd is still refused (rc 3)" '[ $musb_rc -eq 3 ]'
+rm -rf "$S_NOLG" "$S_SWM"
+
+# --- the 19044 answer file: its point is what is NOT in it.  The file carries a prose comment naming the
+# bypasses it drops, so the gate reads the element body, not the comments.
+python -I -c 'import re,sys,io; t=io.open(sys.argv[1],encoding="utf-8").read(); io.open(sys.argv[2],"w",encoding="utf-8").write(re.sub(r"<!--.*?-->","",t,flags=re.S))' \
+    "$(cygpath -w "$AULT")" "$(cygpath -w "$WORK/ault-body.xml")"
+chk "autounattend-ltsc.xml body has no LabConfig, no reg add, no RunSynchronous" \
+    '[ -s "$WORK/ault-body.xml" ] && ! grep -q "LabConfig" "$WORK/ault-body.xml" \
+     && ! grep -q "reg add" "$WORK/ault-body.xml" && ! grep -q "RunSynchronous" "$WORK/ault-body.xml"'
+chk "autounattend-ltsc.xml keeps zh-CN, index 1 and manual disk choice" \
+    'grep -q "<UILanguage>zh-CN</UILanguage>" "$AULT" && grep -q "<Key>/IMAGE/INDEX</Key>" "$AULT" \
+     && grep -q "<WillShowUI>Always</WillShowUI>" "$AULT"'
+chk "autounattend-ltsc.xml has no credential material anywhere" \
+    '! grep -qiE "<Password>|<AdministratorPassword>|<Value>[^<]{4}</Value>" "$AULT"'
+python -I -c 'import sys,xml.dom.minidom as m; m.parse(sys.argv[1]); print("well-formed")' \
+    "$(cygpath -w "$AULT")" >"$WORK/ault-xml.log" 2>&1
+chk "autounattend-ltsc.xml parses as XML" '[ -s "$WORK/ault-xml.log" ] && grep -q well-formed "$WORK/ault-xml.log"'
+chk "the LTSC media notes do not claim the board booted" \
+    'grep -q "还没有验证" "$MRTL" && grep -q "静态扫描不等于真机能开" "$MRTL"'
+chk "the LTSC media notes say the image is unmodified and hash-checked" \
+    'grep -q "逐字节相同" "$MRTL" && grep -q "19044" "$MRTL"'
+
+# --- stage-ltsc-media.sh run end to end against a two-file fake ISO
+FI="$WORK/fake-iso"; FM="$WORK/fake-media"
+rm -rf "$FI" "$FM"; mkdir -p "$FI/boot" "$FI/sources" "$FM/sources"
+printf 'BOOTMGR' > "$FI/bootmgr"; printf 'BCD' > "$FI/boot/bcd"; printf 'SDI' > "$FI/boot/boot.sdi"
+printf 'BOOTWIM-ISO\n' > "$FI/sources/boot.wim"; printf 'INSTALLWIM-ISO\n' > "$FI/sources/install.wim"
+cp "$FI/sources/boot.wim" "$FM/sources/boot.wim"
+printf 'INSTALLWIM-DIFFERENT\n' > "$FM/sources/install.wim"
+SKIP_COPY=1 bash "$STM" "$FI" "$FM" >"$WORK/stager-mismatch.log" 2>&1; stg_rc=$?
+chk "the stager refuses to ship a tree whose install.wim differs from the ISO (rc 1)" \
+    '[ $stg_rc -eq 1 ] && grep -q "install.wim differs from the ISO" "$WORK/stager-mismatch.log"'
+# Full run now: the copy branch, then the same hash gate on matching files.  SKIP_COPY=1 above proved the
+# gate fires; a robocopy there would have overwritten the wrong file and proven nothing.
+rm -rf "$FM"
+bash "$STM" "$FI" "$FM" >"$WORK/stager-ok.log" 2>&1; stg_rc=$?
+chk "with matching wims the stager completes and says so" \
+    '[ $stg_rc -eq 0 ] && grep -q "identical to the ISO" "$WORK/stager-ok.log"'
+chk "the stager lays down every tool-layer file the writer demands" \
+    '[ -f "$FM/autounattend.xml" ] && [ -f "$FM/cpucheck.exe" ] && [ -f "$FM/winject.exe" ] \
+     && [ -f "$FM/legacy-install.cmd" ] && [ -f "$FM/MEDIA-README.txt" ] && [ -f "$FM/drivers/README.txt" ]'
+chk "the staged autounattend.xml is a byte copy of the LTSC variant" \
+    'cmp -s "$FM/autounattend.xml" "$AULT"'
+# grep on this host will not match a bare CR, so count the bytes and decode both ways instead.
+python -I -c 'import sys,io
+d = io.open(sys.argv[1], "rb").read()
+def ok(enc):
+    try:
+        d.decode(enc); return True
+    except Exception:
+        return False
+crlf = d.count(b"\r\n")
+good = crlf > 20 and ok("gbk") and not ok("utf-8")
+print("crlf=%d gbk=%s utf8=%s %s" % (crlf, ok("gbk"), ok("utf-8"), "yes" if good else "no"))' \
+    "$(cygpath -w "$FM/MEDIA-README.txt")" >"$WORK/ltsc-readme-enc.txt" 2>&1
+chk "MEDIA-README.txt on the tree is GBK with CRLF, not UTF-8" 'grep -q " yes$" "$WORK/ltsc-readme-enc.txt"'
+chk "the stager says the tree fits FAT32" 'grep -q "largest file fits under 4 GiB" "$WORK/stager-ok.log"'
+musb "$FM" FAT32
+chk "the writer accepts a tree the stager produced (reaches the confirmation, rc 2)" \
+    '[ $musb_rc -eq 2 ] && grep -q "Aborted, nothing was written" <<<"$musb_out"'
+FI2="$WORK/fake-iso2"; rm -rf "$FI2"; mkdir -p "$FI2/boot" "$FI2/sources"
+printf 'BOOTMGR' > "$FI2/bootmgr"; printf 'BCD' > "$FI2/boot/bcd"; printf 'SDI' > "$FI2/boot/boot.sdi"
+printf 'BW' > "$FI2/sources/boot.wim"
+bash "$STM" "$FI2" "$WORK/fake-media2" >"$WORK/stager-noimg.log" 2>&1; stg_rc=$?
+chk "the stager refuses a mount with no install image at all (rc 1)" \
+    '[ $stg_rc -eq 1 ] && grep -q "neither install.wim nor install.esd" "$WORK/stager-noimg.log"'
+# make-usb.cmd's copy step, executed for real against a directory instead of a stick.  Found by running
+# it once: the shipped line was  robocopy "%STAGE%" "V:\"  and cmd resolves "V:\" as a literal quote, so
+# robocopy received one argument  V:" /E /NFL ... /W:1\  and nothing was ever copied.  No grep tells that
+# apart from a working line, so the line is lifted out of the script and run.
+CPLINE="$(grep -m1 '^robocopy ' "$MU")"
+CPSRC="$(mktemp -d "$WORK/cpsrc.XXXX")"; CPDEST="$(mktemp -d "$WORK/cpdest.XXXX")"
+mkdir -p "$CPSRC/sources"
+printf 'A' > "$CPSRC/bootmgr"; printf 'B' > "$CPSRC/sources/boot.wim"
+# str.replace, not sed: sed eats the backslashes of a Windows path in the replacement (F:\s2c\t -> tab).
+python -I -c 'import sys,io
+line = sys.argv[3].replace("V:", sys.argv[2])
+io.open(sys.argv[4], "w", newline="").write("@echo off\r\nset \"STAGE=%s\"\r\n%s\r\n" % (sys.argv[1], line))' \
+    "$(cygpath -w "$CPSRC")" "$(cygpath -w "$CPDEST")" "$CPLINE" "$WORK/cp-run.cmd"
+cp_rc=0; cmd //c "$(cygpath -w "$WORK/cp-run.cmd")" >"$WORK/cp-run.log" 2>&1 || cp_rc=$?
+chk "the copy line taken verbatim out of make-usb.cmd lands the tree" \
+    '[ $cp_rc -lt 8 ] && [ -f "$CPDEST/bootmgr" ] && [ -f "$CPDEST/sources/boot.wim" ]'
+chk "the copy line keeps its flags (no default /R:1000000 retry storm)" \
+    'grep -q "/R:1 /W:1" <<<"$CPLINE" && ! grep -q "R:1000000" "$WORK/cp-run.log"'
+# The mutant: the same destination with the quote in front of the backslash.  It must fail, otherwise the
+# check above only proves that robocopy can copy.
+printf '@echo off\r\nrobocopy "%s" "%s\\" /E /NFL /NDL /NJH /NP /R:1 /W:1\r\n' \
+    "$(cygpath -w "$CPSRC")" "$(cygpath -w "$CPDEST")" > "$WORK/cp-bad.cmd"
+rm -rf "$CPDEST"; mkdir -p "$CPDEST"
+bad_rc=0; cmd //c "$(cygpath -w "$WORK/cp-bad.cmd")" >"$WORK/cp-bad.log" 2>&1 || bad_rc=$?
+chk "the quoted-trailing-backslash destination is a real failure mode (mutant copies nothing)" \
+    '[ $bad_rc -ge 8 ] && [ -z "$(ls -A "$CPDEST" 2>/dev/null)" ]'
+rm -rf "$CPSRC" "$CPDEST"
+chk "make-usb.cmd drops a stale V: before cleaning (a re-run is not access-denied)" \
+    'grep -q "remove letter=V" "$MU" && grep -q "mu-rm.cmd" "$MU"'
+chk "make-usb.cmd waits for the new volume instead of failing on raw V:" \
+    'grep -q ":waitv" "$MU" && grep -q "goto havev" "$MU" && grep -q "ping -n 2" "$MU"'
+rm -rf "$FI" "$FI2" "$FM" "$WORK/fake-media2"
+
 echo
 echo "== $pass passed, $fail failed =="
 [ "$fail" -eq 0 ]

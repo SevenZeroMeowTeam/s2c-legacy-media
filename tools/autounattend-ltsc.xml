@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+  <!-- Windows PE answers for the 19044 (Win10 IoT/Enterprise LTSC 2021) stick.
+
+       Deliberately smaller than tools\autounattend-legacy.xml, which is written for the S2C 29716.1001 SV09
+       image.  Build 19044 Setup has no TPM / Secure Boot / CPU-generation / RAM appraisal to bypass, so the
+       LabConfig RunSynchronous reg adds from that file are dropped here: a bypass for a check that does not
+       exist would only make the media look like it is doing something it is not.
+
+       Kept the same as the SV09 file: zh-CN everywhere, image index 1 (the LTSC ISO carries exactly one
+       index, "Windows 10 企业版 LTSC"), DynamicUpdate disabled so Setup cannot stall on a network PE has no
+       driver for, Compact false, and no RunAs/Administrator password anywhere.  Disk selection stays manual:
+       WillShowUI Always on OSImage means Setup asks which volume to format, so a stick left in the wrong
+       machine cannot be wiped by an unattended answer file. -->
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>zh-CN</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>0804:00000804</InputLocale>
+      <SystemLocale>zh-CN</SystemLocale>
+      <UILanguage>zh-CN</UILanguage>
+      <UserLocale>zh-CN</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <Diagnostics>
+        <OptIn>false</OptIn>
+      </Diagnostics>
+      <DynamicUpdate>
+        <Enable>false</Enable>
+        <WillShowUI>Never</WillShowUI>
+      </DynamicUpdate>
+      <ImageInstall>
+        <OSImage>
+          <WillShowUI>Always</WillShowUI>
+          <InstallFrom>
+            <MetaData wcm:action="add">
+              <Key>/IMAGE/INDEX</Key>
+              <Value>1</Value>
+            </MetaData>
+          </InstallFrom>
+          <Compact>false</Compact>
+        </OSImage>
+      </ImageInstall>
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+        <ProductKey>
+          <WillShowUI>Never</WillShowUI>
+        </ProductKey>
+      </UserData>
+    </component>
+  </settings>
+</unattend>
