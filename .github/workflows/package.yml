@@ -62,10 +62,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           # built by the runner's rustc, so these hashes are not the ones on the stick (see README); the
-          # gates that matter here are the ISA/dispatch/claims ones, which do not depend on the compiler
+          # gates that matter here are the ISA/dispatch/claims ones, which do not depend on the compiler.
+          # LICENSE and NOTICE travel with it because SHA256SUMS.txt now hashes them: an artifact that
+          # carries the checksum list but not the two files it lists fails `sha256sum -c` on arrival,
+          # which is the same self-inflicted breakage as the bin/ prefix once did.
           name: legacy-media-tools
           path: |
             dist/bin
+            dist/LICENSE
+            dist/NOTICE
             dist/SHA256SUMS.txt
             dist/manifest.json
           if-no-files-found: error

@@ -1,0 +1,80 @@
+NOTICE — 来源、许可、对应源码
+================================
+
+SPDX-License-Identifier: AGPL-3.0-only
+SPDX-FileCopyrightText: 2026 SevenZeroMeowTeam
+
+本仓库自己的内容按 GNU Affero General Public License v3.0 **only** 许可，全文在
+同目录的 `LICENSE`（逐字节等于 gnu.org 的 `agpl-3.0.txt`）。
+
+选 `-only` 而不是 `-or-later`，是因为 `patches/legacy-no-cf.diff`：那份补丁的上下文行
+就是上游 Arke `shared/s2c-win-hardening/src/lib.rs` 的源码本身，而 Arke 是
+AGPL-3.0-only——衍生作品没有"或以后版本"这个选项可挑。
+
+
+1. 上游
+-------
+
+镜像里那五个 Rust 程序不是本仓库写的。本仓库不含他们的源码树，只含下面点名的这些行。
+
+| 项目 | 作者 | 许可 | 对照的提交 |
+| --- | --- | --- | --- |
+| Arke | Koimsurai | AGPL-3.0-only | 底 `06c1ea9fddf591f1c44345c741b1f3002e8a59bf`（0.14.1 之后一个提交）；SV09 成品 `c0ea349c36c3c32f4ab9b2291a4d48034bd7cb28` |
+| Argus | Ray-lea | AGPL-3.0-or-later | 底 `2eb16c73b31b26226ff003939a502355c1d247c9`（0.9.2 之后第 3 个提交）；SV09 成品 `b6918bae8ed84b7cbc845a1e055f7105dad17993` |
+| WinRust | HuhDept / The-Rustceeans | MIT | `ab275583cacc53ef51404bce87a325d6cff242bc`，只取单个函数 |
+| rustyfiles | gelenmedya | MIT | `2cb9b22ab9c733a044bc1f543732981f5aa1ab96`，只取单个函数 |
+
+提交号抄自上游项目自己写的取用清单（本机 `upstream-source/UPSTREAM.md`，不在仓库里）。
+上游 S2C 项目说明的原文存档是 `README.upstream.md`，版权归上游作者，只作说明用途引用。
+那棵约 120 MB 的完整源码树只在本机用来核哈希和读门控写法，`.gitignore` 已把它排除。
+
+
+2. 这个仓库里各部分归谁
+----------------------
+
+- `winject/`、`tools/cpucheck/`、`tools/*.py`、`tools/*.sh`、`tools/*.cmd`、`tools/*.xml`、
+  `tools/*.txt`、`docs/`、`plans/`、被版本控制的那部分 `work/`：本仓库写的，AGPL-3.0-only。
+- `patches/legacy-no-cf.diff`：上游 Arke 与 Argus 同一份 `s2c-win-hardening` 的衍生作品，
+  按上游条款走（Arke 只给 3.0-only，所以整体也标 3.0-only）。
+- `README.upstream.md`：上游原文，不是本仓库的许可标的。
+- `tools/fixtures/*.exe` 和 `dispatchprobe.map`：由同目录的 `.rs` 现场编译出来的测试夹具，
+  是本项目自己的二进制，不是微软的文件。
+- `work/evidence/*.json`、`work/stick-*.txt`：扫描读回的测量结果。被扫描的对象是微软的
+  `winload.efi`、`ntoskrnl.exe`、`boot.wim` 等，本仓库只存计数和哈希，不存那些文件本身。
+
+
+3. 发布压缩包里两个可执行文件的"对应完整源码"
+---------------------------------------------
+
+`legacy-media-tools.zip` 里的 `winject.exe`、`cpucheck.exe`：
+
+- 依赖为零：`winject/Cargo.toml` 和 `tools/cpucheck/Cargo.toml` 的 `[dependencies]` 都是空的，
+  两个 `Cargo.lock` 各只有 1 个 `[[package]]`（就是它们自己）。链接进来的第三方代码只有
+  rustc 的标准库，按 MIT OR Apache-2.0 双许可。
+- `cpucheck.exe` 用 `-C target-feature=+crt-static` 静态链接了 MSVC 运行库（CRT）。那部分受
+  微软 Visual Studio 可再分发组件的条款约束，不在 AGPL 范围内，也不以源码形式提供。
+  这一条是必须的：媒体那台机器的 `System32` 里没有 `vcruntime140.dll`。
+- 对应完整源码 = 本仓库在 `manifest.json` 的 `generated_from` 所记提交上的整棵树，加上
+  `tools/package-release.sh` 里原样记录的构建命令与 `RUSTFLAGS`。自该版本发布起三年内可从
+  <https://github.com/SevenZeroMeowTeam/s2c-legacy-media> 取得；仓库不可用时开 issue，
+  我们提供一份机器可读副本。
+
+
+4. 许可边界
+-----------
+
+- **没有激活、KMS、许可证绕过工具。** `LabConfig` 那五项关掉的是安装程序的硬件检查
+  （TPM、Secure Boot、CPU、内存、存储），和系统授权无关；Windows 授权自行准备。
+- 上游 Arke 和 Argus 是 AGPL：**把装了它们的系统交给别人时，要同时给出那两个程序的对应
+  完整源码。** 这一步由做镜像的人自己完成，本仓库不发布那两个程序，也不替你签这个义务。
+- 本仓库不重新分发微软的 ISO、镜像或更新，也不授予任何 Microsoft 商标、二进制的分发权。
+  出盘流程要求的是使用者自己下载、自己校验哈希的原版媒体。
+- 没有担保——`LICENSE` 第 15、16 条原样适用。
+
+
+5. 怎么核对这份声明
+-------------------
+
+`tools/test-winject.sh` 第 26 节把这些话变成断言：`LICENSE` 的 SHA-256 和字节数等于 GNU
+官方文本、两个 `Cargo.lock` 各只有 1 个包、`[dependencies]` 为空、`NOTICE` 里两种 AGPL
+写法都在、发布压缩包带着这两个文件、仓库里没有 `.iso`/`.wim`/`.esd`/`.dll`。

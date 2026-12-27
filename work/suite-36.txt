@@ -1,0 +1,282 @@
+=== 1. dry run leaves the image untouched ===
+PASS  dry-run made no file changes
+PASS  dry-run reported mode
+=== 2. real inject ===
+PASS  injected file present
+PASS  injected tree present
+PASS  remove entry deleted target
+PASS  no rollback needed: 0 failures reported
+PASS  overwrite saved the original into winject-backup
+PASS  overwrite actually replaced the file
+PASS  service start type written to SYSTEM hive offline
+PASS  no temp files left behind
+=== 3. registry change persisted in the hive file ===
+PASS  dword value written offline
+PASS  sz value written offline
+PASS  hive unloaded cleanly (no stale mount)
+=== 4. negative cases ===
+PASS  wrong source hash rejected
+PASS  path escape rejected
+PASS  absolute destination rejected
+PASS  unparsable plan refused before touching the image
+=== 5. verify ===
+PASS  verify confirms injected file
+=== 6. DISM round trip ===
+PASS  capture produced a wim
+PASS  probe parses the index
+PASS  probe reports the image name
+PASS  captured name has no stray quotes
+PASS  export produces a readable image
+PASS  apply succeeded
+PASS  injected file survived capture/apply with identical bytes
+PASS  offline hive round-tripped as a plain file
+PASS  apply refuses a non-empty target
+=== 7. control-set resolution ===
+PASS  @CS refused when the hive has no ControlSetNNN
+PASS  @CS write reported both control sets
+PASS  @CS reached every control set
+PASS  literal CurrentControlSet redirected to the real set
+PASS  service written into the selected set
+PASS  hex plan value stored as the number it says
+PASS  nothing written under the dead CurrentControlSet name
+PASS  service that exists in the hive is not called absent
+PASS  invented service name reported as absent before the write
+PASS  existing service start type still written
+=== 8. media assets are consistent with each other ===
+PASS  answer file is well-formed XML
+PASS  answer file runs the bypasses in order 1-5
+PASS  answer file bypasses match the image plan
+PASS  answer file image index equals the batch default
+PASS  batch takes the image index from argument three
+PASS  legacy-install.cmd keeps CRLF endings
+PASS  legacy-install.cmd has no POSIX null redirect
+PASS  make-usb.cmd has no POSIX null redirect
+PASS  make-usb.cmd keeps CRLF endings
+PASS  MEDIA-README.txt is UTF-8 in the repo and converts to GBK
+PASS  the FAT32 size limit equals every documented split size
+PASS  build-media.sh stages the boot image with both indexes patched
+PASS  README shows the command exactly as the batch expects
+PASS  boot plan and image plan bypass the same checks
+PASS  both plans write the bypasses under Setup LabConfig
+PASS  every plan row has the field count its verb needs
+PASS  the LTSC plan carries no Windows 11 bypass rows
+PASS  the LTSC plan covers SOFTWARE policy, SYSTEM control and services
+PASS  the LTSC plan writes SYSTEM values through the ControlSet expansion
+=== 9. the legacy-CPU instruction gate detects what it claims ===
+PASS  isa-check accepts the x86-64 baseline build
+PASS  isa-check rejects the Nehalem build
+PASS  isa-check identifies the post-K10 encoding it found
+PASS  isa-check counts the tzcnt alias without calling it a fault
+PASS  isa-check fires on every instruction family it claims to know
+PASS  isa-check recognises carry-less multiply, which is not an AES mnemonic
+PASS  isa-check knows SSSE3 is absent on K10 even though SSE3 and SSE4a are present
+PASS  isa-check does not mistake the SSE2 form of pextrw for the SSE4.1 one
+PASS  the fixture holds no encoding that capstone would skip in silence
+PASS  isa-check rejects the all-category fixture
+PASS  the legacy AES form is filed separately from the VEX one
+PASS  isa-check scans the whole section without giving up at a bad byte
+PASS  the LTSC plan points at the instruction gate
+=== 10. the legacy rebuild entry point cannot poison the verified source tree ===
+PASS  build-legacy-rust.sh parses as bash
+PASS  it redirects CARGO_TARGET_DIR out of the source tree
+PASS  it pins --locked so Cargo.lock cannot drift
+PASS  it uses the stable cmpxchg16b feature name
+PASS  it never uses the unstable +cx16 spelling
+PASS  only a passing binary is copied into the media output dir
+PASS  a failed binary is quarantined under logs instead
+PASS  the design plan states the gates and their pass criteria
+PASS  the design plan forbids kernel-mode Rust in this project
+PASS  the design plan keeps USB writes behind a separate authorization
+PASS  the CRT-static cpucheck build exists for the media to carry
+=== 11. the P5 import comparison really sees the API surface ===
+PASS  imports-diff matches dumpbin's Argus surface (41 DLLs / 729 entries)
+PASS  imports-diff matches dumpbin's Arke surface (37 DLLs / 794 entries)
+PASS  imports-diff matches dumpbin's rex-ext-host surface (10 DLLs / 162)
+PASS  a binary never loses its own imports
+PASS  DLL name casing cannot invent a lost DLL
+PASS  a genuinely absent DLL is reported and the tool fails
+PASS  a PE with no delay directory is not reported as having one
+PASS  delay-loaded DLLs count as moved, not compiled out
+PASS  build-legacy-rust.sh runs the P5 comparison against a reference binary
+PASS  it overrides the rust-version floor for builds
+PASS  it never installs or switches a toolchain by itself
+PASS  a newer toolchain is operator-supplied, never chosen by the script
+=== 12. the two evidence tools print what they claim ===
+PASS  isa-context annotates the SSE4.1 fixture with function bounds and a marker
+PASS  isa-context says so when a binary has nothing to explain
+PASS  isa-context annotates the tzcnt-as-bsf alias even in a baseline build
+PASS  isa-context accounts for every site it reports
+PASS  pe-exports reports a missing export directory instead of crashing
+PASS  pe-exports finds dcomp!DCompositionCreateDevice3 by name
+PASS  pe-exports finds kernel32!LoadLibraryExW by name
+=== 13. the tree differs from upstream exactly where the plan says it does ===
+PASS  the CFG patch is kept as a file so the deviation is reproducible
+PASS  both hardening copies honour S2C_LEGACY_NO_CF
+PASS  the build script drops CFG at its source instead of hoping RUSTFLAGS wins
+PASS  it fails fast when the patch is missing rather than burning a full build
+PASS  the LTSC plan no longer claims its rows are unverified
+PASS  the design plan records the link-arg ordering that killed /GUARD:NO
+=== 14. the SIMD attribution join has known answers, not plausible-looking tables ===
+PASS  the attribution join places each fixture function exactly where the map says
+PASS  an ISA backend is caught through its mangled name, an ordinary function is not
+PASS  a .rdata symbol is never allowed to answer for a code address
+PASS  a map that cannot describe the scan is refused instead of stretched to fit
+PASS  a map with no CODE section is reported as no code symbols
+PASS  an old scan without fn_faults is named instead of silently returning zeroes
+PASS  tzcnt and xsave alone are not called faults
+PASS  every real faulting function sits on a symbol start (when the map is present)
+=== 15. the import-vs-image audit distinguishes 'resolves' from 'nothing to check' ===
+PASS  an empty reference directory is refused, not reported as clean
+PASS  a reference that exports nothing reports every name as missed
+PASS  real system files resolve the fixture's kernel32 imports and label API sets
+PASS  without --allow-skip an unextracted DLL is a failure, not a silent pass
+
+=== 16. the dispatch check names the variable that gates the AVX2 path ===
+PASS  the CRT's AVX2 memcpy is proven to sit behind __isa_available
+PASS  an unrelated map cannot produce the same verdict
+PASS  an address outside .pdata is refused instead of scanned
+=== 17. caller-side dispatch is proven on a fixture with known answers ===
+PASS  the fixture has no faulting function reachable from a CPUID call edge
+PASS  without the caller graph the dispatched kernel is still unexplained
+PASS  the caller graph turns a guarded call into DISPATCHED-BY-CALLER and keeps the negatives
+PASS  --callers refuses a JSON that has no edges instead of reporting 0 callers
+PASS  --callers reports why a function stays unexplained
+PASS  --callers credits a caller whose only evidence is a call to a detector-named function
+=== 18. a faulting kernel is only survivable if a decodable sibling exists ===
+PASS  the sibling rule matches two backends of one job across the backend segment
+PASS  the fixture's unguarded kernel is reported with no decodable fallback
+PASS  winject has no faulting function left once the CRT dispatch is credited
+
+=== 19. source-gate.py - the crate source, not the disassembly, decides the gate ===
+PASS  every source-gate verdict comes out of the fixture registry as designed
+PASS  test-mask, thunk attribution and the IMPLIES ceiling hold
+PASS  every Argus residue row is runtime-gated in the crate that emitted it
+PASS  Arke's Rust residue is all runtime-gated and only its C symbols are not
+
+=== 20. stub-dispatch.py - who is allowed to reach a non-baseline stub ===
+PASS  the edge graph keeps the unguarded caller's kernel unexplained
+PASS  without the edge graph the same kernels read UNREFERENCED, which is the weaker claim
+PASS  the row shapes, the unwind-slot split, the name rules and the relocated-pointer rule hold
+PASS  every non-Rust residue row in Arke sits behind a CPUID test that was seen
+PASS  Argus keeps its unproven rows and lost the pointer-table lead that was only a byte pattern
+=== 21. the crate's own unit tests, and the three shipped bugs they caught ===
+PASS  cargo test passes with no failures
+PASS  the crate now carries its own unit tests
+PASS  .reg spellings of the registry types parse instead of being rejected
+PASS  an XML metacharacter in a value cannot open an element
+PASS  a boolean flag leaves the following positional alone
+PASS  the help lists every command dispatch accepts
+PASS  the rebuilt winject.exe still passes the K10 gate
+=== 22. cpucheck: the verdict read at the board, and the binary the stick actually holds ===
+PASS  cpucheck's own tests pass
+PASS  the target board's CPUID vector is one of those tests
+PASS  no verdict line asks for SSSE3
+PASS  one bit at a time pins every CPUID position this tool reads
+PASS  the bit numbers are cross-checked against std's own detector
+PASS  the report wording is pinned, not just the booleans
+PASS  the media build of cpucheck compiles with the pinned flags
+PASS  isa-check alone does not clear the static CRT, which is why the next check exists
+PASS  every faulting site is CRT memcpy/memset gated by __isa_available
+PASS  build-media.sh stages the CRT-static build, not the dynamic one
+PASS  the cpucheck.exe on the media is that build
+PASS  MEDIA-README describes the file that is staged there
+PASS  the staged cpucheck runs here and answers both bases
+PASS  the README stopped asking for SSSE3 on a 19044 base
+PASS  the design plan no longer claims K10 has SSSE3
+PASS  the README on the media is the repo README converted, not a diverged copy
+=== 23. the boot-chain scans the README's instruction-set numbers came from ===
+PASS  the 19044-boot-chain scan is recorded as json, summary and raw output
+PASS  the sv09-boot-chain scan is recorded as json, summary and raw output
+PASS  the 19044-setup-payload scan is recorded as json, summary and raw output
+PASS  the sv09-setup-payload scan is recorded as json, summary and raw output
+PASS  both boot chains scanned the same file list and it is the long one
+PASS  every scanned binary is pinned by size and sha256
+PASS  no evidence file was produced by a different isa-check.py than the one in the tree
+PASS  every instruction-set number in the README is back in the scan it came from
+PASS  it really compared something
+PASS  the prose assertions hold and none was skipped
+PASS  the README says out loud that the scan cannot see cross-module dispatch
+PASS  the disproved win32kfull pextrw claim is gone from the README
+PASS  the README points at evidence files that are here
+PASS  the collector that regenerates this evidence is in the tree and scans the GUI stack too
+=== 24. the packager gates what it says it gates ===
+PASS  the packager and the PE comparator are syntactically valid
+PASS  every flag the packager advertises it actually accepts
+PASS  every flag the packager accepts it documents
+PASS  the packager touches no disk, no image and no registry
+PASS  it builds with the instruction-set flags the notes promise
+PASS  the README claims check is a packaging gate, not a suggestion
+PASS  CI packages through the same script a person runs
+PASS  every tools/ path the workflow names exists in the tree
+PASS  the CI job does no imaging work either
+PASS  an empty artifact upload fails the job
+PASS  the CI artifact uploads every file the packager writes at the package root
+PASS  the fixture the byte tests use carries a code-view record
+PASS  comparing a build with itself is clean
+PASS  a relinked binary differs only in stamps and the code-view GUID
+PASS  one flipped .text byte is not a relink
+PASS  the root README says what is deliberately not redistributed
+PASS  the root README still lists the real board as the open question
+PASS  images, upstream source and relay scripts stay out of version control
+PASS  the packager has exactly one zip snippet and the suite extracts it
+PASS  the zip snippet runs on a fake out dir
+PASS  the zip carries the binaries, plans, sums and manifest
+PASS  the archive that conveys binaries also conveys the license text
+PASS  the zip carries no debug symbols, no maps, no cargo target dir
+PASS  bin/-prefixed sums verify from the package root
+PASS  the license text is inside the checksum list too, not only inside the zip
+PASS  the packager writes that layout and refuses a list it cannot verify
+PASS  the root README points at the checksum file where it actually is
+
+=== 25. the 19044 route: staging script, answer file, stick writer ===
+PASS  make-usb.cmd refuses a tree with no install image (rc 3)
+PASS  the refusal lists every image name it accepts, including install.wim
+PASS  a pristine sources\install.wim counts as an install image (reaches the confirmation, rc 2)
+PASS  the writer reports the image it found and its measured size
+PASS  a single install image under 4 GiB is allowed on FAT32 (no more name-based bail)
+PASS  FAT32 with a 5 GB install image stops before touching the disk (rc 3)
+PASS  the same tree is writable on NTFS (BIOS boot only)
+PASS  the SV09 split set still stages on FAT32
+PASS  a tree without legacy-install.cmd is still refused (rc 3)
+PASS  autounattend-ltsc.xml body has no LabConfig, no reg add, no RunSynchronous
+PASS  autounattend-ltsc.xml keeps zh-CN, index 1 and manual disk choice
+PASS  autounattend-ltsc.xml has no credential material anywhere
+PASS  autounattend-ltsc.xml parses as XML
+PASS  the LTSC media notes do not claim the board booted
+PASS  the LTSC media notes say the image is unmodified and hash-checked
+PASS  the stager refuses to ship a tree whose install.wim differs from the ISO (rc 1)
+PASS  with matching wims the stager completes and says so
+PASS  the stager lays down every tool-layer file the writer demands
+PASS  the staged autounattend.xml is a byte copy of the LTSC variant
+PASS  MEDIA-README.txt on the tree is GBK with CRLF, not UTF-8
+PASS  the stager says the tree fits FAT32
+PASS  the writer accepts a tree the stager produced (reaches the confirmation, rc 2)
+PASS  the stager refuses a mount with no install image at all (rc 1)
+PASS  the copy line taken verbatim out of make-usb.cmd lands the tree
+PASS  the copy line keeps its flags (no default /R:1000000 retry storm)
+PASS  the quoted-trailing-backslash destination is a real failure mode (mutant copies nothing)
+PASS  make-usb.cmd drops a stale V: before cleaning (a re-run is not access-denied)
+PASS  make-usb.cmd waits for the new volume instead of failing on raw V:
+=== 26. the license files match the tree they sit in ===
+PASS  LICENSE and NOTICE are tracked, not sitting untracked in the working tree
+PASS  LICENSE is the GNU AGPL text byte for byte (34523 bytes, sha pinned)
+PASS  LICENSE is the Affero text and not a neighbour (title, date, section 13)
+PASS  one edited letter keeps the size but breaks the hash, so the pin is not a size check
+PASS  NOTICE gives both upstream AGPL forms, not one of them
+PASS  NOTICE names all four projects the image draws on
+PASS  NOTICE carries the upstream commit ids instead of a bare link
+PASS  NOTICE says why -only is forced: the patch context is Arke source
+PASS  winject links no crates.io code ([dependencies] empty, Cargo.lock one package)
+PASS  tools/cpucheck links no crates.io code ([dependencies] empty, Cargo.lock one package)
+PASS  the one locked package in each is the crate itself, not a vendored dependency
+PASS  every tracked crate manifest declares the license in its own metadata
+PASS  the only tracked binaries are the scanner fixtures, and both fixture crates keep their source
+PASS  no Microsoft image or binary is tracked (iso/wim/esd/swm/dll/sys/cab)
+PASS  the README names the two files instead of only describing a license
+PASS  the README no longer claims the tree holds no upstream source lines
+PASS  the licensing rewrite kept the no-activation boundary in both files
+PASS  NOTICE points the corresponding-source offer at the remote this tree pushes to
+PASS  the packager refuses to convey binaries with no license text beside them
+
+== 249 passed, 0 failed ==
+SUITE_EXIT=0

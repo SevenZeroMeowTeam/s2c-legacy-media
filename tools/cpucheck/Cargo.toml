@@ -2,6 +2,7 @@
 name = "cpucheck"
 version = "0.1.0"
 edition = "2021"
+license = "AGPL-3.0-only"
 description = "Reads the CPUID feature bits Windows 11 gates on, for use inside WinPE"
 
 [dependencies]

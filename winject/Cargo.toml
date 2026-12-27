@@ -2,6 +2,7 @@
 name = "winject"
 version = "0.1.0"
 edition = "2021"
+license = "AGPL-3.0-only"
 description = "Offline Windows image customizer: apply, inject, patch hives, unattend, capture, verify"
 
 [dependencies]
