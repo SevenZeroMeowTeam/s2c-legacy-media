@@ -1,0 +1,69 @@
+name: package
+
+# The media's two binaries and the notes that describe them.  Everything in this job runs from the tree
+# alone: no ISO, no mounted image, no F: drive, no physical disk.  That is deliberate - the checks worth
+# automating are "the code is baseline x86-64", "the statically linked CRT faults are all gated", "the
+# numbers written in MEDIA-README still match the scans" and "a relink does not change the code".  Whether
+# the board boots is not one of them and no CI can make that claim.
+
+on:
+  push:
+    branches: [legacy-media, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  media-tools:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: toolchain
+        run: |
+          rustc --version
+          cargo --version
+          python --version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # isa-check.py and crt-dispatch.py disassemble the shipped binaries instruction by instruction;
+      # capstone is the only third-party thing in the pipeline, and it is a build-time tool, not runtime
+      - name: scanner dependencies
+        run: python -m pip install --disable-pip-version-check capstone
+
+      - name: unit tests
+        run: |
+          (cd winject && cargo test --release --locked)
+          (cd tools/cpucheck && cargo test --release --locked)
+
+      - name: package
+        # build (target-cpu=x86-64 +cmpxchg16b, cpucheck also +crt-static) -> isa-check -> crt-dispatch ->
+        # readme-claims -> hashes + manifest.json + zip.  Exits nonzero if any gate disagrees.
+        run: bash tools/package-release.sh --out dist
+
+      - name: relink must not change the code
+        # Second real proof, not a committed reference binary: throw away cpucheck's artifacts, link again,
+        # and require that the two builds differ only in the COFF/debug timestamps and the RSDS GUID.  If
+        # anything in .text moves, tools/ref-diff.py exits 1 and this step fails.
+        run: |
+          tgt="$(cygpath -w "$PWD/dist/gates/cpucheck-target")"
+          (cd tools/cpucheck && cargo clean --locked -p cpucheck --target-dir "$tgt")
+          bash tools/package-release.sh --out dist2 --ref dist/bin/cpucheck.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-media-tools
+          path: |
+            dist/bin
+            dist/SHA256SUMS.txt
+            dist/manifest.json
+          if-no-files-found: error

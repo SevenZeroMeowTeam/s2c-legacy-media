@@ -1,0 +1,47 @@
+# isa-check evidence: 19044-setup-payload
+# source LTSC 2021 ISO sources\ (volume CES_X64FREV_ZH-CN_DV9), copied to F:/s2c/ltsc-scan
+# scanner tools/isa-check.py sha256 513a4e13513627497eba31bbfd31b7b245625733ddce004fecc120ed6b5b3a91
+# command python -I tools/isa-check.py --json <this file> <the files listed below>
+# each row below is one scanned binary; sizes and hashes identify it on the media
+## F:/s2c/ltsc-scan/setup.exe
+#   size 293176 sha256 adeaf1d3d115f9e0c16a11f85a0138a5d1e12eda316d021b00ff70846986118d
+#   arch x64 functions 372 cpuid_sites 1 cpuid_functions 1 reachable 1 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/appraiser.dll
+#   size 1883976 sha256 027dae86e3a9f603d51575a54f45a144c5b3a1bf3d1fbfba08a928bea01eba01
+#   arch x64 functions 2590 cpuid_sites 36 cpuid_functions 24 reachable 104 resyncs 8 truncated False outside_table 0
+#   SSSE3                  18  reachable_from_cpuid     12
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 18 ungated_total 6
+## F:/s2c/ltsc-scan/appraiserwc.dll
+#   size 1841192 sha256 017443a1711b7e83e225fc7a83bd17f02d06dd2df5cc3f92caa50bee7eb5a60a
+#   arch x64 functions 2538 cpuid_sites 36 cpuid_functions 24 reachable 92 resyncs 10 truncated False outside_table 0
+#   SSSE3                  18  reachable_from_cpuid     12
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 18 ungated_total 6
+## F:/s2c/ltsc-scan/setupcore.dll
+#   size 2344248 sha256 30b780dd01466b4c27930d982dcd2b0f549940e91e5d3eef35a27447e6b615f8
+#   arch x64 functions 2714 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 21 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/winsetup.dll
+#   size 3689296 sha256 91207a3161060fe1ea531cbf1cbc0ab01cc46922e062e05b44fcc8dd1df0fb15
+#   arch x64 functions 4075 cpuid_sites 1 cpuid_functions 1 reachable 1 resyncs 14 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/setupplatform.dll
+#   size 9573176 sha256 fc4c197bd1b9ae30cef9d0cb63aa9cd3dd18612b0d3789e8757ea9ddb8c93b9c
+#   arch x64 functions 13212 cpuid_sites 1 cpuid_functions 1 reachable 1 resyncs 810 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/mediasetupuimgr.dll
+#   size 14033720 sha256 eaf235d0d39052b52a4f8097450bc11f556ee0da539abbb58261a8c9c6231e7d
+#   arch x64 functions 1185 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/upgradeagent.dll
+#   size 3143992 sha256 7fb92754f2b5770b00c59298746a4431273f8b351c7c4223268c13fa801c95ce
+#   arch x64 functions 4329 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-scan/gatherosstate.exe
+#   size 1503000 sha256 877f8ca7add80147bd27b7911a709c6bc90d9c00b61b241891e087162fb54cc2
+#   arch x64 functions 1437 cpuid_sites 3 cpuid_functions 3 reachable 3 resyncs 30067 truncated False outside_table 13
+#   AVX/AVX2               70  reachable_from_cpuid      0
+#   XSAVE family            4  reachable_from_cpuid      0
+#   fault_total 70 ungated_total 70

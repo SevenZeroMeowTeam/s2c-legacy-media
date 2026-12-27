@@ -1,0 +1,48 @@
+--- upstream-source/Argus/shared/s2c-win-hardening/src/lib.rs (pristine)
++++ upstream-source/Argus/shared/s2c-win-hardening/src/lib.rs (legacy build)
+@@ -372,13 +372,21 @@
+ /// - `/NXCOMPAT` + `/DYNAMICBASE` + `/HIGHENTROPYVA` (or disabled for `rex-ext-host`)
+ pub fn emit_linker_hardening(bin_name: Option<&str>, allow_high_entropy_va: bool) {
+     let env = std::env::var("CARGO_CFG_TARGET_ENV").unwrap_or_default();
++    // Legacy builds opt out of Control Flow Guard.  link.exe 14.51 only validates
++    // `_load_config_used` when CFG is requested, and the shipped binaries carry no GUARD_CF
++    // bit at all (Taskmgr.exe DllCharacteristics = 0x8160), so dropping the flag is parity,
++    // not a downgrade.  docs/LEGACY-BUILD-PLAN.md P3.
++    println!("cargo:rerun-if-env-changed=S2C_LEGACY_NO_CF");
++    let no_cf = std::env::var("S2C_LEGACY_NO_CF").is_ok();
+     let emit = |arg: &str| match bin_name {
+         Some(bin) => println!("cargo:rustc-link-arg-bin={bin}={arg}"),
+         None => println!("cargo:rustc-link-arg={arg}"),
+     };
+     if env == "msvc" {
+         emit("/DEPENDENTLOADFLAG:0x800");
+-        emit("/GUARD:CF");
++        if !no_cf {
++            emit("/GUARD:CF");
++        }
+         emit("/NXCOMPAT");
+         emit("/DYNAMICBASE");
+         if allow_high_entropy_va {
+--- upstream-source/Arke/shared/s2c-win-hardening/src/lib.rs (pristine)
++++ upstream-source/Arke/shared/s2c-win-hardening/src/lib.rs (legacy build)
+@@ -369,13 +369,19 @@
+ /// - `/NXCOMPAT` + `/DYNAMICBASE` + `/HIGHENTROPYVA` (or disabled for `rex-ext-host`)
+ pub fn emit_linker_hardening(bin_name: Option<&str>, allow_high_entropy_va: bool) {
+     let env = std::env::var("CARGO_CFG_TARGET_ENV").unwrap_or_default();
++    // Legacy builds opt out of Control Flow Guard; same reasoning as the Argus copy of this
++    // file, and the shipped explorer.exe carries no GUARD_CF bit either (0x8160).
++    println!("cargo:rerun-if-env-changed=S2C_LEGACY_NO_CF");
++    let no_cf = std::env::var("S2C_LEGACY_NO_CF").is_ok();
+     let emit = |arg: &str| match bin_name {
+         Some(bin) => println!("cargo:rustc-link-arg-bin={bin}={arg}"),
+         None => println!("cargo:rustc-link-arg={arg}"),
+     };
+     if env == "msvc" {
+         emit("/DEPENDENTLOADFLAG:0x800");
+-        emit("/GUARD:CF");
++        if !no_cf {
++            emit("/GUARD:CF");
++        }
+         emit("/NXCOMPAT");
+         emit("/DYNAMICBASE");
+         if allow_high_entropy_va {

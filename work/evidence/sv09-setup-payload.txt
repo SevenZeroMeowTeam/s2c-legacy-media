@@ -1,0 +1,36 @@
+# isa-check evidence: sv09-setup-payload
+# source SV09 29716 media F:/s2c/media/sources
+# scanner tools/isa-check.py sha256 513a4e13513627497eba31bbfd31b7b245625733ddce004fecc120ed6b5b3a91
+# command python -I tools/isa-check.py --json <this file> <the files listed below>
+# each row below is one scanned binary; sizes and hashes identify it on the media
+## F:/s2c/media/sources/setup.exe
+#   size 1460360 sha256 4103826200d5a97bb3c3106b04b0939a88709868b62d345d48461655b4f1a13f
+#   arch x64 functions 1715 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/media/sources/appraiser.dll
+#   size 3037328 sha256 8cd25e58b8690aea40dedbd3327b005680383ea877c4f3656b62f3b74c36024a
+#   arch x64 functions 4880 cpuid_sites 13 cpuid_functions 6 reachable 7 resyncs 177 truncated False outside_table 35
+#   AVX/AVX2              136  reachable_from_cpuid      0
+#   AVX-512                47  reachable_from_cpuid      0
+#   PCLMULQDQ              20  reachable_from_cpuid      0
+#   TZCNT->BSF alias        7  reachable_from_cpuid      0
+#   SSSE3                   3  reachable_from_cpuid      0
+#   SSE4.1                  2  reachable_from_cpuid      0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 208 ungated_total 208
+## F:/s2c/media/sources/setupcore.dll
+#   size 2918560 sha256 0f8a5d05bf3be2f6a59a19e0501a3c2499186838db0fa32e57b3a52b8aa95d95
+#   arch x64 functions 3284 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/media/sources/setupplatform.dll
+#   size 9353616 sha256 b65197100d7ff3dafd3fcea156ccb54e896b8891cccf59c26773917077256e42
+#   arch x64 functions 13096 cpuid_sites 5 cpuid_functions 4 reachable 40 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/media/sources/mediasetupuimgr.dll
+#   size 1726624 sha256 22ed408b4ed6d6fa58a86b349fe6b07e285401494ca33a99458aaab1f0baf9e8
+#   arch x64 functions 1749 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/media/sources/upgradeagent.dll
+#   size 3156352 sha256 09f1d02a5843abd59cc535f67bdf33826f725f1d6e5ca05c65cce1f3933fe0f6
+#   arch x64 functions 4569 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0

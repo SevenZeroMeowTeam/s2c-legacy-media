@@ -1,0 +1,12 @@
+[package]
+name = "cpucheck"
+version = "0.1.0"
+edition = "2021"
+description = "Reads the CPUID feature bits Windows 11 gates on, for use inside WinPE"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+strip = true
+panic = "abort"

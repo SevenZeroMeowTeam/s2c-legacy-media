@@ -1,0 +1,1082 @@
+[
+ {
+  "file": "F:/s2c/ltsc-scan/setup.exe",
+  "arch": "x64",
+  "size": 293176,
+  "exec_sections": [
+   [
+    ".text",
+    146432
+   ]
+  ],
+  "functions": 372,
+  "call_edges": 934,
+  "call_sites": 1276,
+  "cpuid_sites": 1,
+  "cpuid_functions": 1,
+  "reachable_functions": 1,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 2,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/appraiser.dll",
+  "arch": "x64",
+  "size": 1883976,
+  "exec_sections": [
+   [
+    ".text",
+    1338368
+   ],
+   [
+    "RT_CODE",
+    2560
+   ]
+  ],
+  "functions": 2590,
+  "call_edges": 8939,
+  "call_sites": 16419,
+  "cpuid_sites": 36,
+  "cpuid_functions": 24,
+  "reachable_functions": 104,
+  "new_faulting_functions_per_depth": {
+   "0": 2,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "counts": {
+   "SSSE3": 18,
+   "XSAVE family": 1
+  },
+  "reachable_from_cpuid": {
+   "SSSE3": 12
+  },
+  "ungated": {
+   "SSSE3": 6
+  },
+  "fault_total": 18,
+  "ungated_total": 6,
+  "faults_outside_function_table": 0,
+  "resyncs": 8,
+  "scan_truncated": false,
+  "examples": {
+   "SSSE3": [
+    {
+     "addr": "0x141991",
+     "bytes": "660f3a0fe304",
+     "text": "palignr xmm4, xmm3, 4"
+    },
+    {
+     "addr": "0x141997",
+     "bytes": "660f3a0fda04",
+     "text": "palignr xmm3, xmm2, 4"
+    },
+    {
+     "addr": "0x14199d",
+     "bytes": "660f3a0fd104",
+     "text": "palignr xmm2, xmm1, 4"
+    },
+    {
+     "addr": "0x1419a3",
+     "bytes": "660f3a0fc804",
+     "text": "palignr xmm1, xmm0, 4"
+    },
+    {
+     "addr": "0x1419f8",
+     "bytes": "660f3a0fe308",
+     "text": "palignr xmm4, xmm3, 8"
+    },
+    {
+     "addr": "0x1419fe",
+     "bytes": "660f3a0fda08",
+     "text": "palignr xmm3, xmm2, 8"
+    },
+    {
+     "addr": "0x141a04",
+     "bytes": "660f3a0fd108",
+     "text": "palignr xmm2, xmm1, 8"
+    },
+    {
+     "addr": "0x141a0a",
+     "bytes": "660f3a0fc808",
+     "text": "palignr xmm1, xmm0, 8"
+    },
+    {
+     "addr": "0x141a58",
+     "bytes": "660f3a0fe30c",
+     "text": "palignr xmm4, xmm3, 0xc"
+    },
+    {
+     "addr": "0x141a5e",
+     "bytes": "660f3a0fda0c",
+     "text": "palignr xmm3, xmm2, 0xc"
+    },
+    {
+     "addr": "0x141a64",
+     "bytes": "660f3a0fd10c",
+     "text": "palignr xmm2, xmm1, 0xc"
+    },
+    {
+     "addr": "0x141a6a",
+     "bytes": "660f3a0fc80c",
+     "text": "palignr xmm1, xmm0, 0xc"
+    }
+   ],
+   "XSAVE family": [
+    {
+     "addr": "0x148150",
+     "bytes": "0f01d0",
+     "text": "xgetbv"
+    }
+   ]
+  },
+  "worst_unreachable_functions": [
+   [
+    6,
+    "0x142d70",
+    {
+     "SSSE3": 6
+    }
+   ]
+  ],
+  "fn_faults": [
+   [
+    "0x141540",
+    12,
+    {
+     "SSSE3": 12
+    },
+    true
+   ],
+   [
+    "0x142d70",
+    6,
+    {
+     "SSSE3": 6
+    },
+    false
+   ],
+   [
+    "0x148136",
+    1,
+    {
+     "XSAVE family": 1
+    },
+    true
+   ]
+  ]
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/appraiserwc.dll",
+  "arch": "x64",
+  "size": 1841192,
+  "exec_sections": [
+   [
+    ".text",
+    1302528
+   ],
+   [
+    "RT_CODE",
+    2560
+   ]
+  ],
+  "functions": 2538,
+  "call_edges": 8717,
+  "call_sites": 15952,
+  "cpuid_sites": 36,
+  "cpuid_functions": 24,
+  "reachable_functions": 92,
+  "new_faulting_functions_per_depth": {
+   "0": 2,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "counts": {
+   "SSSE3": 18,
+   "XSAVE family": 1
+  },
+  "reachable_from_cpuid": {
+   "SSSE3": 12
+  },
+  "ungated": {
+   "SSSE3": 6
+  },
+  "fault_total": 18,
+  "ungated_total": 6,
+  "faults_outside_function_table": 0,
+  "resyncs": 10,
+  "scan_truncated": false,
+  "examples": {
+   "SSSE3": [
+    {
+     "addr": "0x138d81",
+     "bytes": "660f3a0fe304",
+     "text": "palignr xmm4, xmm3, 4"
+    },
+    {
+     "addr": "0x138d87",
+     "bytes": "660f3a0fda04",
+     "text": "palignr xmm3, xmm2, 4"
+    },
+    {
+     "addr": "0x138d8d",
+     "bytes": "660f3a0fd104",
+     "text": "palignr xmm2, xmm1, 4"
+    },
+    {
+     "addr": "0x138d93",
+     "bytes": "660f3a0fc804",
+     "text": "palignr xmm1, xmm0, 4"
+    },
+    {
+     "addr": "0x138de8",
+     "bytes": "660f3a0fe308",
+     "text": "palignr xmm4, xmm3, 8"
+    },
+    {
+     "addr": "0x138dee",
+     "bytes": "660f3a0fda08",
+     "text": "palignr xmm3, xmm2, 8"
+    },
+    {
+     "addr": "0x138df4",
+     "bytes": "660f3a0fd108",
+     "text": "palignr xmm2, xmm1, 8"
+    },
+    {
+     "addr": "0x138dfa",
+     "bytes": "660f3a0fc808",
+     "text": "palignr xmm1, xmm0, 8"
+    },
+    {
+     "addr": "0x138e48",
+     "bytes": "660f3a0fe30c",
+     "text": "palignr xmm4, xmm3, 0xc"
+    },
+    {
+     "addr": "0x138e4e",
+     "bytes": "660f3a0fda0c",
+     "text": "palignr xmm3, xmm2, 0xc"
+    },
+    {
+     "addr": "0x138e54",
+     "bytes": "660f3a0fd10c",
+     "text": "palignr xmm2, xmm1, 0xc"
+    },
+    {
+     "addr": "0x138e5a",
+     "bytes": "660f3a0fc80c",
+     "text": "palignr xmm1, xmm0, 0xc"
+    }
+   ],
+   "XSAVE family": [
+    {
+     "addr": "0x13f150",
+     "bytes": "0f01d0",
+     "text": "xgetbv"
+    }
+   ]
+  },
+  "worst_unreachable_functions": [
+   [
+    6,
+    "0x13a160",
+    {
+     "SSSE3": 6
+    }
+   ]
+  ],
+  "fn_faults": [
+   [
+    "0x138930",
+    12,
+    {
+     "SSSE3": 12
+    },
+    true
+   ],
+   [
+    "0x13a160",
+    6,
+    {
+     "SSSE3": 6
+    },
+    false
+   ],
+   [
+    "0x13f136",
+    1,
+    {
+     "XSAVE family": 1
+    },
+    true
+   ]
+  ]
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/setupcore.dll",
+  "arch": "x64",
+  "size": 2344248,
+  "exec_sections": [
+   [
+    ".text",
+    1280000
+   ]
+  ],
+  "functions": 2714,
+  "call_edges": 9062,
+  "call_sites": 17090,
+  "cpuid_sites": 0,
+  "cpuid_functions": 0,
+  "reachable_functions": 0,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 21,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/winsetup.dll",
+  "arch": "x64",
+  "size": 3689296,
+  "exec_sections": [
+   [
+    ".text",
+    2158592
+   ]
+  ],
+  "functions": 4075,
+  "call_edges": 12854,
+  "call_sites": 21177,
+  "cpuid_sites": 1,
+  "cpuid_functions": 1,
+  "reachable_functions": 1,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 14,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/setupplatform.dll",
+  "arch": "x64",
+  "size": 9573176,
+  "exec_sections": [
+   [
+    ".text",
+    5852672
+   ]
+  ],
+  "functions": 13212,
+  "call_edges": 29738,
+  "call_sites": 47874,
+  "cpuid_sites": 1,
+  "cpuid_functions": 1,
+  "reachable_functions": 1,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 810,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/mediasetupuimgr.dll",
+  "arch": "x64",
+  "size": 14033720,
+  "exec_sections": [
+   [
+    ".text",
+    386560
+   ]
+  ],
+  "functions": 1185,
+  "call_edges": 2957,
+  "call_sites": 5082,
+  "cpuid_sites": 0,
+  "cpuid_functions": 0,
+  "reachable_functions": 0,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 0,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/upgradeagent.dll",
+  "arch": "x64",
+  "size": 3143992,
+  "exec_sections": [
+   [
+    ".text",
+    1431552
+   ]
+  ],
+  "functions": 4329,
+  "call_edges": 7378,
+  "call_sites": 10567,
+  "cpuid_sites": 0,
+  "cpuid_functions": 0,
+  "reachable_functions": 0,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {},
+  "reachable_from_cpuid": {},
+  "ungated": {},
+  "fault_total": 0,
+  "ungated_total": 0,
+  "faults_outside_function_table": 0,
+  "resyncs": 0,
+  "scan_truncated": false,
+  "examples": {},
+  "worst_unreachable_functions": [],
+  "fn_faults": []
+ },
+ {
+  "file": "F:/s2c/ltsc-scan/gatherosstate.exe",
+  "arch": "x64",
+  "size": 1503000,
+  "exec_sections": [
+   [
+    ".text",
+    498688
+   ]
+  ],
+  "functions": 1437,
+  "call_edges": 2135,
+  "call_sites": 2502,
+  "cpuid_sites": 3,
+  "cpuid_functions": 3,
+  "reachable_functions": 3,
+  "new_faulting_functions_per_depth": {
+   "0": 0,
+   "1": 0
+  },
+  "counts": {
+   "AVX/AVX2": 70,
+   "XSAVE family": 4
+  },
+  "reachable_from_cpuid": {
+   "AVX/AVX2": 0
+  },
+  "ungated": {
+   "AVX/AVX2": 70
+  },
+  "fault_total": 70,
+  "ungated_total": 70,
+  "faults_outside_function_table": 13,
+  "resyncs": 30067,
+  "scan_truncated": false,
+  "examples": {
+   "AVX/AVX2": [
+    {
+     "addr": "0x2efe",
+     "bytes": "c52df2fe",
+     "text": "vpslld ymm15, ymm10, xmm6"
+    },
+    {
+     "addr": "0x3cb4",
+     "bytes": "c5f56433",
+     "text": "vpcmpgtb ymm6, ymm1, ymmword ptr [rbx]"
+    },
+    {
+     "addr": "0x473a",
+     "bytes": "c50ded969a3ee9d8",
+     "text": "vpaddsw ymm10, ymm14, ymmword ptr [rsi - 0x2716c166]"
+    },
+    {
+     "addr": "0x4bd6",
+     "bytes": "c5e35a499e",
+     "text": "vcvtsd2ss xmm1, xmm3, qword ptr [rcx - 0x62]"
+    },
+    {
+     "addr": "0x5827",
+     "bytes": "c5c9f6cf",
+     "text": "vpsadbw xmm1, xmm6, xmm7"
+    },
+    {
+     "addr": "0x70e0",
+     "bytes": "c509dea98d3b45bb",
+     "text": "vpmaxub xmm13, xmm14, xmmword ptr [rcx - 0x44bac473]"
+    },
+    {
+     "addr": "0x7c95",
+     "bytes": "c54054d3",
+     "text": "vandps xmm10, xmm7, xmm3"
+    },
+    {
+     "addr": "0x3084b",
+     "bytes": "c5b1f928",
+     "text": "vpsubw xmm5, xmm9, xmmword ptr [rax]"
+    },
+    {
+     "addr": "0x30d55",
+     "bytes": "c521fc6338",
+     "text": "vpaddb xmm12, xmm11, xmmword ptr [rbx + 0x38]"
+    },
+    {
+     "addr": "0x31558",
+     "bytes": "c5add4db",
+     "text": "vpaddq ymm3, ymm10, ymm3"
+    },
+    {
+     "addr": "0x3312d",
+     "bytes": "c54159af9977e5dd",
+     "text": "vmulpd xmm13, xmm7, xmmword ptr [rdi - 0x221a8867]"
+    },
+    {
+     "addr": "0x34917",
+     "bytes": "c58dd2de",
+     "text": "vpsrld ymm3, ymm14, xmm6"
+    }
+   ],
+   "XSAVE family": [
+    {
+     "addr": "0x5ff34",
+     "bytes": "0fae36",
+     "text": "xsaveopt ptr [rsi]"
+    },
+    {
+     "addr": "0x609f5",
+     "bytes": "0fc71b",
+     "text": "xrstors ptr [rbx]"
+    },
+    {
+     "addr": "0x63eea",
+     "bytes": "0faeb68231e40f",
+     "text": "xsaveopt ptr [rsi + 0xfe43182]"
+    },
+    {
+     "addr": "0x6b705",
+     "bytes": "0fae6d8b",
+     "text": "xrstor ptr [rbp - 0x75]"
+    }
+   ]
+  },
+  "worst_unreachable_functions": [
+   [
+    5,
+    "0x66848",
+    {
+     "AVX/AVX2": 5
+    }
+   ],
+   [
+    2,
+    "0x6a6c8",
+    {
+     "AVX/AVX2": 2
+    }
+   ],
+   [
+    2,
+    "0x64128",
+    {
+     "AVX/AVX2": 2
+    }
+   ],
+   [
+    2,
+    "0x612dc",
+    {
+     "AVX/AVX2": 2
+    }
+   ],
+   [
+    2,
+    "0x609c8",
+    {
+     "XSAVE family": 1,
+     "AVX/AVX2": 1
+    }
+   ],
+   [
+    2,
+    "0x5ee74",
+    {
+     "AVX/AVX2": 2
+    }
+   ],
+   [
+    2,
+    "0x51a94",
+    {
+     "AVX/AVX2": 2
+    }
+   ],
+   [
+    1,
+    "0x778d0",
+    {
+     "AVX/AVX2": 1
+    }
+   ]
+  ],
+  "fn_faults": [
+   [
+    "0x3d678",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x3efd4",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x3fa04",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4190c",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x44344",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x444b0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x45ba0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x476c0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x47c10",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x481a0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x48e0c",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x49148",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x49c28",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x49d34",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4a234",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4a9ac",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4b5f4",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4c318",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4e918",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x4fe20",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x51a94",
+    2,
+    {
+     "AVX/AVX2": 2
+    },
+    false
+   ],
+   [
+    "0x56b78",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x57e44",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x584c4",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x5a598",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x5ee74",
+    2,
+    {
+     "AVX/AVX2": 2
+    },
+    false
+   ],
+   [
+    "0x5ff18",
+    1,
+    {
+     "XSAVE family": 1
+    },
+    false
+   ],
+   [
+    "0x609c8",
+    2,
+    {
+     "XSAVE family": 1,
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x61060",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x612dc",
+    2,
+    {
+     "AVX/AVX2": 2
+    },
+    false
+   ],
+   [
+    "0x62664",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x62fd8",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x63dfc",
+    1,
+    {
+     "XSAVE family": 1
+    },
+    false
+   ],
+   [
+    "0x64128",
+    2,
+    {
+     "AVX/AVX2": 2
+    },
+    false
+   ],
+   [
+    "0x659e8",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x65d2c",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x66848",
+    5,
+    {
+     "AVX/AVX2": 5
+    },
+    false
+   ],
+   [
+    "0x69c5c",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x6a6c8",
+    2,
+    {
+     "AVX/AVX2": 2
+    },
+    false
+   ],
+   [
+    "0x6ac68",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x6b5f8",
+    1,
+    {
+     "XSAVE family": 1
+    },
+    false
+   ],
+   [
+    "0x6e474",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x6f174",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x6f5d0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x6f92c",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x70168",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x70c28",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x71904",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x73058",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x75970",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ],
+   [
+    "0x778d0",
+    1,
+    {
+     "AVX/AVX2": 1
+    },
+    false
+   ]
+  ]
+ }
+]

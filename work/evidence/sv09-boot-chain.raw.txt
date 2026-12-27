@@ -1,0 +1,609 @@
+== F:/s2c/sv09-boot/Windows/System32/winload.efi  (x64, 3815672 bytes, .text 3188736, TRANSIT 512)
+   6760 functions in .pdata, 26938 direct call edges from 42723 call sites, 55 CPUID sites in 31 functions
+   reachable from a CPUID function within 3 hops: 277 functions  {'0': 3, '1': 0, '2': 0, '3': 0}
+   BMI1/BMI2             898  (0 reachable from CPUID)  would fault on K10
+        0x2fd3f9  c462fbf611       mulx r10, rax, qword ptr [rcx]
+        0x2fd40d  c462fbf65108     mulx r10, rax, qword ptr [rcx + 8]
+        0x2fd41f  c462fbf65110     mulx r10, rax, qword ptr [rcx + 0x10]
+        0x2fd431  c462fbf65118     mulx r10, rax, qword ptr [rcx + 0x18]
+   AVX/AVX2              366  (0 reachable from CPUID)  would fault on K10
+        0x28a658  c57e6f3580300d00 vmovdqu ymm14, ymmword ptr [rip + 0xd3080]
+        0x28a660  c5f8114500       vmovups xmmword ptr [rbp], xmm0
+        0x28a665  c5fe6f38         vmovdqu ymm7, ymmword ptr [rax]
+        0x28a66d  c5f8114510       vmovups xmmword ptr [rbp + 0x10], xmm0
+   AES-NI                329  (0 reachable from CPUID)  would fault on K10
+        0x286e70  660f38dbc8       aesimc xmm1, xmm0
+        0x286f7d  660f38dcd1       aesenc xmm2, xmm1
+        0x286f86  660f38dcd0       aesenc xmm2, xmm0
+        0x286f94  660f38dcd0       aesenc xmm2, xmm0
+   SSSE3                  93  (0 reachable from CPUID)  would fault on K10
+        0x21394e  660f380084c170d7 pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x33
+        0x27add8  660f38003d8f280e pshufb xmm7, xmmword ptr [rip + 0xe288f]
+        0x280fad  660f38000dcac60d pshufb xmm1, xmmword ptr [rip + 0xdc6ca]
+        0x280fb6  660f380015c1c60d pshufb xmm2, xmmword ptr [rip + 0xdc6c1]
+   PCLMULQDQ              78  (0 reachable from CPUID)  would fault on K10
+        0x27ae00  660f3a44d700     pclmulqdq xmm2, xmm7, 0
+        0x27ae06  660f3a44df11     pclmulqdq xmm3, xmm7, 0x11
+        0x27ae1a  66410f3a44c800   pclmulqdq xmm1, xmm8, 0
+        0x27ae34  66410f3a44e300   pclmulqdq xmm4, xmm11, 0
+   SHA-NI                 56  (0 reachable from CPUID)  would fault on K10
+        0x280ff5  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x281003  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+        0x28101a  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x281024  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+   TZCNT->BSF alias       18  (0 reachable from CPUID)  no fault, differs on 0
+        0x212610  f3480fbcc1       tzcnt rax, rcx
+        0x213ff5  f3480fbcd0       tzcnt rdx, rax
+        0x2140da  f3490fbcc1       tzcnt rax, r9
+        0x2141a0  f3480fbcd0       tzcnt rdx, rax
+   SSE4.2                 16  (6 reachable from CPUID)  would fault on K10
+        0x24e387  f2450f38f011     crc32 r10d, byte ptr [r9]
+        0x24e39f  f2490f38f109     crc32 rcx, qword ptr [r9]
+        0x24e3a5  f2490f38f14908   crc32 rcx, qword ptr [r9 + 8]
+        0x24e3ac  f2490f38f14910   crc32 rcx, qword ptr [r9 + 0x10]
+   XSAVE family            7  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0xb2719  0f01d0           xgetbv
+        0xb2741  0f01d1           xsetbv
+        0xb2768  0f01d0           xgetbv
+        0xb278c  0f01d1           xsetbv
+   RDRAND/RDSEED           4  (0 reachable from CPUID)  would fault on K10
+        0x149173  480fc7f1         rdrand rcx
+        0x1fa36f  480fc7f7         rdrand rdi
+        0x27c09a  490fc7f1         rdrand r9
+        0x27c13d  490fc7f9         rdseed r9
+   SSE4.1                  1  (0 reachable from CPUID)  would fault on K10
+        0x2f6cfe  660f3a20c00f     pinsrb xmm0, eax, 0xf
+   faulting instructions: 1841 total, 1835 NOT reachable from a CPUID function
+   11 resyncs after an undecodable byte
+   17 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+             366 at 0x28a5f8  AVX/AVX2 x366
+             256 at 0x2ffbf0  BMI1/BMI2 x256
+             137 at 0x28ccb8  AES-NI x69, PCLMULQDQ x36, SSSE3 x32
+             136 at 0x301280  BMI1/BMI2 x136
+             128 at 0x302120  BMI1/BMI2 x128
+             128 at 0x2fe470  BMI1/BMI2 x128
+             100 at 0x2fd9c0  BMI1/BMI2 x100
+              92 at 0x28d910  AES-NI x53, SSSE3 x20, PCLMULQDQ x19
+
+== F:/s2c/sv09-boot/Windows/System32/winload.exe  (x64, 2294104 bytes, .text 1897984, TRANSIT 512)
+   3979 functions in .pdata, 15610 direct call edges from 26598 call sites, 58 CPUID sites in 32 functions
+   reachable from a CPUID function within 3 hops: 204 functions  {'0': 3, '1': 0, '2': 0, '3': 0}
+   BMI1/BMI2             898  (0 reachable from CPUID)  would fault on K10
+        0x1c2439  c462fbf611       mulx r10, rax, qword ptr [rcx]
+        0x1c244d  c462fbf65108     mulx r10, rax, qword ptr [rcx + 8]
+        0x1c245f  c462fbf65110     mulx r10, rax, qword ptr [rcx + 0x10]
+        0x1c2471  c462fbf65118     mulx r10, rax, qword ptr [rcx + 0x18]
+   AVX/AVX2              366  (0 reachable from CPUID)  would fault on K10
+        0x16bbb4  c57e6f35849f0900 vmovdqu ymm14, ymmword ptr [rip + 0x99f84]
+        0x16bbbc  c5f8114500       vmovups xmmword ptr [rbp], xmm0
+        0x16bbc1  c5fe6f38         vmovdqu ymm7, ymmword ptr [rax]
+        0x16bbc9  c5f8114510       vmovups xmmword ptr [rbp + 0x10], xmm0
+   AES-NI                329  (0 reachable from CPUID)  would fault on K10
+        0x167138  660f38dbc8       aesimc xmm1, xmm0
+        0x1672b9  660f38dcd1       aesenc xmm2, xmm1
+        0x1672c2  660f38dcd0       aesenc xmm2, xmm0
+        0x1672d0  660f38dcd0       aesenc xmm2, xmm0
+   SSSE3                  93  (0 reachable from CPUID)  would fault on K10
+        0xfd83a  660f380084c140a3 pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x1e
+        0x15a8c8  660f38003d0fb20a pshufb xmm7, xmmword ptr [rip + 0xab20f]
+        0x16155d  660f38000d8a450a pshufb xmm1, xmmword ptr [rip + 0xa458a]
+        0x161566  660f38001581450a pshufb xmm2, xmmword ptr [rip + 0xa4581]
+   PCLMULQDQ              78  (0 reachable from CPUID)  would fault on K10
+        0x15a8f0  660f3a44d700     pclmulqdq xmm2, xmm7, 0
+        0x15a8f6  660f3a44df11     pclmulqdq xmm3, xmm7, 0x11
+        0x15a90a  66410f3a44c800   pclmulqdq xmm1, xmm8, 0
+        0x15a924  66410f3a44e300   pclmulqdq xmm4, xmm11, 0
+   SHA-NI                 56  (0 reachable from CPUID)  would fault on K10
+        0x1615a5  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x1615b3  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+        0x1615ca  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x1615d4  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+   SSE4.2                 16  (6 reachable from CPUID)  would fault on K10
+        0x1281a3  f2450f38f011     crc32 r10d, byte ptr [r9]
+        0x1281bb  f2490f38f109     crc32 rcx, qword ptr [r9]
+        0x1281c1  f2490f38f14908   crc32 rcx, qword ptr [r9 + 8]
+        0x1281c8  f2490f38f14910   crc32 rcx, qword ptr [r9 + 0x10]
+   XSAVE family            7  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x36369  0f01d0           xgetbv
+        0x36391  0f01d1           xsetbv
+        0x363b8  0f01d0           xgetbv
+        0x363dc  0f01d1           xsetbv
+   RDRAND/RDSEED           3  (0 reachable from CPUID)  would fault on K10
+        0xe5a9c  480fc7f7         rdrand rdi
+        0x15c2ca  490fc7f1         rdrand r9
+        0x15c36d  490fc7f9         rdseed r9
+   SSE4.1                  1  (0 reachable from CPUID)  would fault on K10
+        0x1bcd1e  660f3a20c00f     pinsrb xmm0, eax, 0xf
+   faulting instructions: 1840 total, 1834 NOT reachable from a CPUID function
+   22 resyncs after an undecodable byte
+   15 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+             366 at 0x16bb54  AVX/AVX2 x366
+             256 at 0x1c4c30  BMI1/BMI2 x256
+             137 at 0x16e214  AES-NI x69, PCLMULQDQ x36, SSSE3 x32
+             136 at 0x1c62c0  BMI1/BMI2 x136
+             128 at 0x1c7160  BMI1/BMI2 x128
+             128 at 0x1c34b0  BMI1/BMI2 x128
+             100 at 0x1c2a00  BMI1/BMI2 x100
+              92 at 0x16ee6c  AES-NI x53, SSSE3 x20, PCLMULQDQ x19
+
+== F:/s2c/sv09-boot/Windows/System32/hal.dll  (x64, 30888 bytes, )
+   0 functions in .pdata, 0 direct call edges from 0 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/ci.dll  (x64, 1212912 bytes, .text 184320, fothk 4096, PAGE 622592, INIT 4096)
+   2683 functions in .pdata, 3990 direct call edges from 5235 call sites, 9 CPUID sites in 2 functions
+   reachable from a CPUID function within 3 hops: 2 functions  {'0': 2, '1': 0}
+   BMI1/BMI2            1259  (0 reachable from CPUID)  would fault on K10
+        0x1356c  c4437bf0e906     rorx r13d, r9d, 6
+        0x13572  c4437bf0e10b     rorx r12d, r9d, 0xb
+        0x1357b  c4c230f2eb       andn ebp, r9d, r11d
+        0x13580  c4c37bf0d919     rorx ebx, r9d, 0x19
+   AVX/AVX2              412  (0 reachable from CPUID)  would fault on K10
+        0x3cd1  c57e6f2d47f70200 vmovdqu ymm13, ymmword ptr [rip + 0x2f747]
+        0x3cd9  c5f8114500       vmovups xmmword ptr [rbp], xmm0
+        0x3cde  c5fe6f38         vmovdqu ymm7, ymmword ptr [rax]
+        0x3ce6  c5f8114510       vmovups xmmword ptr [rbp + 0x10], xmm0
+   SSSE3                  56  (0 reachable from CPUID)  would fault on K10
+        0x3294  66410f3800e4     pshufb xmm4, xmm12
+        0x32ae  66410f3800cc     pshufb xmm1, xmm12
+        0x32cc  66410f3800dc     pshufb xmm3, xmm12
+        0x32e2  66410f3800c4     pshufb xmm0, xmm12
+   SHA-NI                 56  (0 reachable from CPUID)  would fault on K10
+        0x4adf  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x4ae9  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+        0x4aee  0f38ccca         sha256msg1 xmm1, xmm2
+        0x4aff  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+   XSAVE family            2  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x15012  0f01d0           xgetbv
+        0x1e78b  0f01d0           xgetbv
+   faulting instructions: 1783 total, 1783 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+   biggest unreachable faulting functions:
+             412 at 0x3c70  AVX/AVX2 x412
+             372 at 0x12b80  BMI1/BMI2 x336, SSSE3 x36
+             256 at 0x17c30  BMI1/BMI2 x256
+             136 at 0x192d0  BMI1/BMI2 x136
+             128 at 0x1a170  BMI1/BMI2 x128
+             128 at 0x16250  BMI1/BMI2 x128
+             100 at 0x157a0  BMI1/BMI2 x100
+              72 at 0x4a4d  SHA-NI x56, SSSE3 x16
+
+== F:/s2c/sv09-boot/Windows/System32/smss.exe  (x64, 225400 bytes, .text 118784, fothk 4096)
+   353 functions in .pdata, 710 direct call edges from 896 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   24 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/csrss.exe  (x64, 39456 bytes, .text 4096)
+   6 functions in .pdata, 7 direct call edges from 10 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/wininit.exe  (x64, 803880 bytes, .text 540672, fothk 4096)
+   1540 functions in .pdata, 4423 direct call edges from 7583 call sites, 6 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x11699  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/services.exe  (x64, 890656 bytes, .text 638976, fothk 4096)
+   1965 functions in .pdata, 6337 direct call edges from 8607 call sites, 9 CPUID sites in 2 functions
+   reachable from a CPUID function within 3 hops: 2 functions  {'0': 2, '1': 0}
+   AVX/AVX2              192  (0 reachable from CPUID)  would fault on K10
+        0x4cac2  c5f1efc9         vpxor xmm1, xmm1, xmm1
+        0x4cac6  c5f5740a         vpcmpeqb ymm1, ymm1, ymmword ptr [rdx]
+        0x4caca  c5fdd7c1         vpmovmskb eax, ymm1
+        0x4cad0  c5f877           vzeroupper
+   XSAVE family            2  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x574f9  0f01d0           xgetbv
+        0x58aa1  0f01d0           xgetbv
+   SSE4.2                  2  (0 reachable from CPUID)  would fault on K10
+        0x59a58  66410f3a630040   pcmpistri xmm0, xmmword ptr [r8], 0x40
+        0x59a67  66410f3a630040   pcmpistri xmm0, xmmword ptr [r8], 0x40
+   SSE4.1                  1  (0 reachable from CPUID)  would fault on K10
+        0x574b0  660f3a0bc00a     roundsd xmm0, xmm0, 0xa
+   faulting instructions: 195 total, 195 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+   7 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+              79 at 0x55400  AVX/AVX2 x79
+              68 at 0x9b920  AVX/AVX2 x68
+              37 at 0x9b560  AVX/AVX2 x37
+               4 at 0x4cbc0  AVX/AVX2 x4
+
+== F:/s2c/sv09-boot/Windows/System32/lsm.dll  (x64, 1024000 bytes, .text 671744, fothk 4096)
+   2222 functions in .pdata, 6791 direct call edges from 10758 call sites, 6 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   AVX/AVX2              190  (0 reachable from CPUID)  would fault on K10
+        0x4e1e2  c5f96ed8         vmovd xmm3, eax
+        0x4e1e6  c5e161db         vpunpcklwd xmm3, xmm3, xmm3
+        0x4e1ea  c5f970db00       vpshufd xmm3, xmm3, 0
+        0x4e1ef  c4e36518db01     vinsertf128 ymm3, ymm3, xmm3, 1
+   TZCNT->BSF alias       11  (0 reachable from CPUID)  no fault, differs on 0
+        0x4e23c  f30fbcc0         tzcnt eax, eax
+        0x4e25d  f30fbcc0         tzcnt eax, eax
+        0x4e4dd  f30fbcc2         tzcnt eax, edx
+        0x4e4eb  f30fbcc0         tzcnt eax, eax
+   SSE4.1                  2  (0 reachable from CPUID)  would fault on K10
+        0x4dd0f  660f3817c8       ptest xmm1, xmm0
+        0x4efc5  660f3817c0       ptest xmm0, xmm0
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x50051  0f01d0           xgetbv
+   faulting instructions: 192 total, 192 NOT reachable from a CPUID function
+   10 resyncs after an undecodable byte
+   15 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+              63 at 0x4e534  AVX/AVX2 x61, TZCNT->BSF alias x2
+              63 at 0x4e2d0  AVX/AVX2 x61, TZCNT->BSF alias x2
+              37 at 0x4ec00  AVX/AVX2 x34, TZCNT->BSF alias x3
+              16 at 0x4e1b4  AVX/AVX2 x14, TZCNT->BSF alias x2
+               8 at 0x676c0  AVX/AVX2 x8
+               1 at 0x4ee5c  SSE4.1 x1
+
+== F:/s2c/sv09-boot/Windows/System32/svchost.exe  (x64, 93168 bytes, .text 32768, fothk 4096)
+   174 functions in .pdata, 213 direct call edges from 260 call sites, 6 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x69e1  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/wimgapi.dll  (x64, 882832 bytes, .text 675840, fothk 4096)
+   1916 functions in .pdata, 7080 direct call edges from 9935 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   184 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/ntdll.dll  (x64, 2531048 bytes, .text 1523712, SCPCFG 4096, SCPCFGFP 4096, SCPCFGNP 4096, SCPCFGES 4096, RT 4096, PAGE 4096, fothk 4096)
+   5685 functions in .pdata, 12495 direct call edges from 16512 call sites, 7 CPUID sites in 2 functions
+   reachable from a CPUID function within 3 hops: 457 functions  {'0': 0, '1': 0, '2': 0, '3': 1}
+   TZCNT->BSF alias      150  (0 reachable from CPUID)  no fault, differs on 0
+        0x23e0d  f3480fbcd1       tzcnt rdx, rcx
+        0x23f66  f3480fbcd0       tzcnt rdx, rax
+        0x2408f  f3480fbcca       tzcnt rcx, rdx
+        0x2419e  f3480fbcca       tzcnt rcx, rdx
+   AVX/AVX2              126  (0 reachable from CPUID)  would fault on K10
+        0xf54c1  c5f82970e8       vmovaps xmmword ptr [rax - 0x18], xmm6
+        0xf54cd  c5f82978d8       vmovaps xmmword ptr [rax - 0x28], xmm7
+        0xf54d9  c5782940c8       vmovaps xmmword ptr [rax - 0x38], xmm8
+        0xf54e5  c5782948b8       vmovaps xmmword ptr [rax - 0x48], xmm9
+   AVX-512                47  (0 reachable from CPUID)  would fault on K10
+        0xf54bb  62f17e486f09     vmovdqu32 zmm1, zmmword ptr [rcx]
+        0xf54c6  62f17e486f7102   vmovdqu32 zmm6, zmmword ptr [rcx + 0x80]
+        0xf54d2  62f17e486f7901   vmovdqu32 zmm7, zmmword ptr [rcx + 0x40]
+        0xf54de  62717e486f4103   vmovdqu32 zmm8, zmmword ptr [rcx + 0xc0]
+   BMI1/BMI2              30  (0 reachable from CPUID)  would fault on K10
+        0x23e03  c4e2f9f7c2       shlx rax, rdx, rax
+        0x23e08  c4e2fbf5c9       pdep rcx, rax, rcx
+        0x23e12  c4e2e9f74c2440   shlx rcx, qword ptr [rsp + 0x40], rdx
+        0x24085  c4e2f1f7c8       shlx rcx, rax, rcx
+   SSE4.2                 26  (0 reachable from CPUID)  would fault on K10
+        0x102d1e  f20f38f1c1       crc32 eax, ecx
+        0x1066bb  f2440f38f0c0     crc32 r8d, al
+        0x1066e2  f24c0f38f1c1     crc32 r8, rcx
+        0x1066eb  f24c0f38f1c2     crc32 r8, rdx
+   PCLMULQDQ              20  (0 reachable from CPUID)  would fault on K10
+        0xf5781  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0xf5787  660f3a44cc11     pclmulqdq xmm1, xmm4, 0x11
+        0xf579b  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0xf57a1  660f3a44d411     pclmulqdq xmm2, xmm4, 0x11
+   XSAVE family            8  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0xb2744  0faea300010000   xsave ptr [rbx + 0x100]
+        0xd5651  0fae29           xrstor ptr [rcx]
+        0xd5676  0fae29           xrstor ptr [rcx]
+        0x126e9a  0fae2b           xrstor ptr [rbx]
+   SSSE3                   3  (0 reachable from CPUID)  would fault on K10
+        0x15b9bc  660f380084c1a0db pshufb xmm0, xmmword ptr [rcx + rax*8 + 0x19
+        0x161e80  660f38041587f403 pmaddubsw xmm2, xmmword ptr [rip + 0x3f487]
+        0x161e8d  660f38041d6af403 pmaddubsw xmm3, xmmword ptr [rip + 0x3f46a]
+   RDRAND/RDSEED           2  (0 reachable from CPUID)  would fault on K10
+        0x1fa87  0fc7f0           rdrand eax
+        0x37aa8  480fc7f1         rdrand rcx
+   SSE4.1                  2  (0 reachable from CPUID)  would fault on K10
+        0xf589a  660f3a16c801     pextrd eax, xmm1, 1
+        0x12cb15  660f3a20c00f     pinsrb xmm0, eax, 0xf
+   faulting instructions: 256 total, 256 NOT reachable from a CPUID function
+   100 resyncs after an undecodable byte
+   52 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+              93 at 0xf54b4  AVX-512 x47, AVX/AVX2 x46
+              60 at 0x111624  TZCNT->BSF alias x60
+              24 at 0x10a5e4  TZCNT->BSF alias x24
+              18 at 0xf07f8  TZCNT->BSF alias x18
+              17 at 0x170ec0  AVX/AVX2 x17
+              17 at 0x170d40  AVX/AVX2 x17
+              17 at 0x170b40  AVX/AVX2 x17
+              17 at 0x16fe40  AVX/AVX2 x17
+
+== F:/s2c/sv09-boot/Windows/System32/kernelbase.dll  (x64, 4295408 bytes, .text 1769472, fothk 4096)
+   6368 functions in .pdata, 15306 direct call edges from 22787 call sites, 4 CPUID sites in 3 functions
+   reachable from a CPUID function within 3 hops: 4 functions  {'0': 0, '1': 0, '2': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   157 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/bcrypt.dll  (x64, 188200 bytes, .text 114688, fothk 4096)
+   346 functions in .pdata, 954 direct call edges from 1348 call sites, 6 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x786e  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   46 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/ntoskrnl.exe  (x64, 13760680 bytes, .text 5537792, PAGE 4734976, PAGELK 163840, POOLCODE 8192, PAGEKD 24576, PAGEVRFY 221184, PAGEHDLS 12288, PAGEBGFX 28672, TRACESUP 20480, PAGECMRC 8192, KVASCODE 12288, FREDCODE 8192, KSCP 8192, DRVPRX 4096, fothk 4096, INITKDBG 106496, MINIEX 16384, INIT 679936)
+   40866 functions in .pdata, 136805 direct call edges from 180650 call sites, 239 CPUID sites in 110 functions
+   reachable from a CPUID function within 3 hops: 1633 functions  {'0': 2, '1': 2, '2': 1, '3': 0}
+   BMI1/BMI2            1271  (0 reachable from CPUID)  would fault on K10
+        0x204548  c4e2f9f7c1       shlx rax, rcx, rax
+        0x20454d  c462fbf5ca       pdep r9, rax, rdx
+        0x204698  c4e2f9f7c1       shlx rax, rcx, rax
+        0x20469d  c4c2fbf5ca       pdep rcx, rax, r10
+   AVX/AVX2              370  (0 reachable from CPUID)  would fault on K10
+        0x56d684  c57e6f35946dabff vmovdqu ymm14, ymmword ptr [rip - 0x54926c]
+        0x56d68c  c5f8114500       vmovups xmmword ptr [rbp], xmm0
+        0x56d691  c5fe6f38         vmovdqu ymm7, ymmword ptr [rax]
+        0x56d699  c5f8114510       vmovups xmmword ptr [rbp + 0x10], xmm0
+   TZCNT->BSF alias      136  (0 reachable from CPUID)  no fault, differs on 0
+        0x20448b  f34c0fbcd2       tzcnt r10, rdx
+        0x204552  f34d0fbcd1       tzcnt r10, r9
+        0x2046a5  f3480fbcc1       tzcnt rax, rcx
+        0x204e61  f3480fbcca       tzcnt rcx, rdx
+   SSSE3                  90  (0 reachable from CPUID)  would fault on K10
+        0x38c839  660f380084ca90b8 pshufb xmm0, xmmword ptr [rdx + rcx*8 + 0x3b
+        0x566b91  660f38000d66d7ab pshufb xmm1, xmmword ptr [rip - 0x54289a]
+        0x566b9a  660f3800155dd7ab pshufb xmm2, xmmword ptr [rip - 0x5428a3]
+        0x566bb9  660f38001d3ed7ab pshufb xmm3, xmmword ptr [rip - 0x5428c2]
+   SHA-NI                 56  (0 reachable from CPUID)  would fault on K10
+        0x566bd9  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x566be7  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+        0x566bfe  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x566c08  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+   AES-NI                 41  (0 reachable from CPUID)  would fault on K10
+        0x589da8  660f38dcd6       aesenc xmm2, xmm6
+        0x589dbd  660f38dcd0       aesenc xmm2, xmm0
+        0x589dc2  660f38dcd1       aesenc xmm2, xmm1
+        0x589dd4  660f38ddd3       aesenclast xmm2, xmm3
+   XSAVE family           29  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x412395  0fc719           xrstors ptr [rcx]
+        0x4123bd  0fae29           xrstor ptr [rcx]
+        0x4123e1  0fae29           xrstor ptr [rcx]
+        0x416d31  0fc719           xrstors ptr [rcx]
+   SSE4.2                 26  (3 reachable from CPUID)  would fault on K10
+        0x47581e  f24c0f38f1d1     crc32 r10, rcx
+        0x475837  f2440f38f0d0     crc32 r10d, al
+        0x475852  f2440f38f0d0     crc32 r10d, al
+        0x475875  f24c0f38f1d1     crc32 r10, rcx
+   PCLMULQDQ              20  (0 reachable from CPUID)  would fault on K10
+        0x41dd01  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0x41dd07  660f3a44cc11     pclmulqdq xmm1, xmm4, 0x11
+        0x41dd1b  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0x41dd21  660f3a44d411     pclmulqdq xmm2, xmm4, 0x11
+   SSE4.1                 11  (1 reachable from CPUID)  would fault on K10
+        0x41de1a  660f3a16c801     pextrd eax, xmm1, 1
+        0x549226  660f3a20c00f     pinsrb xmm0, eax, 0xf
+        0x6060bf  660f3817c9       ptest xmm1, xmm1
+        0x606138  660f3817c9       ptest xmm1, xmm1
+   AVX-512                 7  (0 reachable from CPUID)  would fault on K10
+        0x7291ef  62526566657265   vblendmps zmm14 {k6}, zmm19, zmmword ptr [r1
+        0xc01771  62526566657265   vblendmps zmm14 {k6}, zmm19, zmmword ptr [r1
+        0xc017b1  62526566657265   vblendmps zmm14 {k6}, zmm19, zmmword ptr [r1
+        0xc01de9  62526566657265   vblendmps zmm14 {k6}, zmm19, zmmword ptr [r1
+   RDRAND/RDSEED           1  (0 reachable from CPUID)  would fault on K10
+        0x339d15  0fc7f1           rdrand ecx
+   faulting instructions: 1893 total, 1889 NOT reachable from a CPUID function
+   16887 resyncs after an undecodable byte
+   11 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+             372 at 0x56ad30  BMI1/BMI2 x336, SSSE3 x36
+             366 at 0x56d624  AVX/AVX2 x366
+             256 at 0x57c690  BMI1/BMI2 x256
+             136 at 0x57dd30  BMI1/BMI2 x136
+             128 at 0x57ebd0  BMI1/BMI2 x128
+             128 at 0x57acb0  BMI1/BMI2 x128
+             100 at 0x57a200  BMI1/BMI2 x100
+              72 at 0x566b3c  SHA-NI x56, SSSE3 x16
+
+== F:/s2c/sv09-boot/Windows/System32/win32k.sys  (x64, 821392 bytes, .text 454656, fothk 4096, PAGE 4096, INIT 4096)
+   4921 functions in .pdata, 2986 direct call edges from 3042 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x19592  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/win32kbase.sys  (x64, 3330048 bytes, .text 2351104, fothk 4096, PAGE 8192, INIT 24576)
+   9460 functions in .pdata, 25122 direct call edges from 32753 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   SSE4.2                  5  (0 reachable from CPUID)  would fault on K10
+        0x1c1018  660f3a63c10d     pcmpistri xmm0, xmm1, 0xd
+        0x1c102c  660f3a63c10d     pcmpistri xmm0, xmm1, 0xd
+        0x1c1071  660f3a63d10d     pcmpistri xmm2, xmm1, 0xd
+        0x1c17cd  660f3a63c815     pcmpistri xmm1, xmm0, 0x15
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x1c1c92  0f01d0           xgetbv
+   faulting instructions: 5 total, 5 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+   biggest unreachable faulting functions:
+               3 at 0x1c0e90  SSE4.2 x3
+               2 at 0x1c1748  SSE4.2 x2
+
+== F:/s2c/sv09-boot/Windows/System32/win32kfull.sys  (x64, 4390912 bytes, .text 3538944, fothk 4096, PAGE 8192, INIT 12288)
+   10605 functions in .pdata, 31216 direct call edges from 40354 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x2acc02  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/user32.dll  (x64, 1940144 bytes, .text 753664, fothk 4096)
+   2829 functions in .pdata, 7044 direct call edges from 8977 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   148 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/gdi32.dll  (x64, 208840 bytes, .text 73728, fothk 4096)
+   420 functions in .pdata, 688 direct call edges from 787 call sites, 6 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x80a1  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/ntfs.sys  (x64, 3840160 bytes, .text 397312, fothk 4096, PAGE 2232320, INIT 16384)
+   5112 functions in .pdata, 16623 direct call edges from 25959 call sites, 12 CPUID sites in 8 functions
+   reachable from a CPUID function within 3 hops: 9 functions  {'0': 1, '1': 0, '2': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x41fa2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/cng.sys  (x64, 1002184 bytes, .text 733184, fothk 4096, INIT 4096)
+   2219 functions in .pdata, 6415 direct call edges from 8723 call sites, 9 CPUID sites in 2 functions
+   reachable from a CPUID function within 3 hops: 2 functions  {'0': 2, '1': 0}
+   AVX/AVX2             1621  (0 reachable from CPUID)  would fault on K10
+        0x1286c  c57e6f25ac990a00 vmovdqu ymm12, ymmword ptr [rip + 0xa99ac]
+        0x12874  c5f96fc7         vmovdqa xmm0, xmm7
+        0x12878  c5f96fd7         vmovdqa xmm2, xmm7
+        0x1287c  c5f972d01c       vpsrld xmm0, xmm0, 0x1c
+   BMI1/BMI2            1259  (0 reachable from CPUID)  would fault on K10
+        0x587c9  c462fbf611       mulx r10, rax, qword ptr [rcx]
+        0x587dd  c462fbf65108     mulx r10, rax, qword ptr [rcx + 8]
+        0x587ef  c462fbf65110     mulx r10, rax, qword ptr [rcx + 0x10]
+        0x58801  c462fbf65118     mulx r10, rax, qword ptr [rcx + 0x18]
+   AES-NI                464  (0 reachable from CPUID)  would fault on K10
+        0x12fe1  660f38dee3       aesdec xmm4, xmm3
+        0x12ff0  660f38deeb       aesdec xmm5, xmm3
+        0x12ff5  660f38def3       aesdec xmm6, xmm3
+        0x12ffa  660f38defb       aesdec xmm7, xmm3
+   SSSE3                 211  (0 reachable from CPUID)  would fault on K10
+        0x3110  660f3800f2       pshufb xmm6, xmm2
+        0x3115  660f3800da       pshufb xmm3, xmm2
+        0x4399  66410f3800c8     pshufb xmm1, xmm8
+        0x439f  66410f3800c0     pshufb xmm0, xmm8
+   PCLMULQDQ             123  (0 reachable from CPUID)  would fault on K10
+        0x1a1eb  660f3a44e800     pclmulqdq xmm5, xmm0, 0
+        0x1a1f1  660f3a44e011     pclmulqdq xmm4, xmm0, 0x11
+        0x1a241  66410f3a443cc000 pclmulqdq xmm7, xmmword ptr [r8 + rax*8], 0
+        0x1a597  660f3a44f000     pclmulqdq xmm6, xmm0, 0
+   AVX+AES               112  (0 reachable from CPUID)  would fault on K10
+        0x12aa9  c46235dec9       vaesdec ymm9, ymm9, ymm1
+        0x12aae  c4623ddec1       vaesdec ymm8, ymm8, ymm1
+        0x12ab3  c4e245def9       vaesdec ymm7, ymm7, ymm1
+        0x12ab8  c4e24ddef1       vaesdec ymm6, ymm6, ymm1
+   SHA-NI                 56  (0 reachable from CPUID)  would fault on K10
+        0x3d92f  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+        0x3d939  450f38cbd0       sha256rnds2 xmm10, xmm8, xmm0
+        0x3d93e  0f38ccca         sha256msg1 xmm1, xmm2
+        0x3d94f  450f38cbc2       sha256rnds2 xmm8, xmm10, xmm0
+   RDRAND/RDSEED           2  (0 reachable from CPUID)  would fault on K10
+        0x37d4e  480fc7f2         rdrand rdx
+        0x37dc2  480fc7f9         rdseed rcx
+   XSAVE family            2  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x61b72  0f01d0           xgetbv
+        0x70c4b  0f01d0           xgetbv
+   faulting instructions: 3848 total, 3848 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+   biggest unreachable faulting functions:
+             426 at 0x194bc  AVX/AVX2 x377, AVX+AES x48, SSSE3 x1
+             372 at 0x5f880  BMI1/BMI2 x336, SSSE3 x36
+             366 at 0xa5854  AVX/AVX2 x366
+             330 at 0xa6574  AVX/AVX2 x330
+             262 at 0x1b608  AVX/AVX2 x230, AVX+AES x32
+             256 at 0x5b230  BMI1/BMI2 x256
+             222 at 0x1a2ec  AES-NI x118, PCLMULQDQ x69, SSSE3 x35
+             175 at 0x14a60  AVX/AVX2 x159, AVX+AES x16
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/disk.sys  (x64, 141480 bytes, .text 24576, fothk 4096, PAGE 36864, INIT 4096)
+   253 functions in .pdata, 335 direct call edges from 401 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x6172  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   6 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/partmgr.sys  (x64, 223392 bytes, .text 73728, fothk 4096, PAGE 53248, INIT 4096)
+   483 functions in .pdata, 841 direct call edges from 941 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x114a2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/classpnp.sys  (x64, 522408 bytes, .text 270336, fothk 4096, PAGE 61440, INIT 4096)
+   900 functions in .pdata, 1897 direct call edges from 2470 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x3fc92  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/storahci.sys  (x64, 239776 bytes, .text 155648, fothk 4096, PAGE 4096, INIT 4096)
+   614 functions in .pdata, 867 direct call edges from 1394 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x233c2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/ataport.sys  (x64, 280744 bytes, .text 118784, fothk 4096, PAGE 49152, INIT 4096)
+   809 functions in .pdata, 1402 direct call edges from 1531 call sites, 7 CPUID sites in 4 functions
+   reachable from a CPUID function within 3 hops: 4 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x1cdc2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/usbport.sys  (x64, 522408 bytes, .text 286720, fothk 4096, PAGE 4096, INIT 4096)
+   1068 functions in .pdata, 2005 direct call edges from 2641 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x455f2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/usbstor.sys  (x64, 207016 bytes, .text 81920, fothk 4096, PAGE 45056, INIT 4096)
+   457 functions in .pdata, 894 direct call edges from 1227 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x13a82  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/usbehci.sys  (x64, 133288 bytes, .text 73728, fothk 4096, PAGE 4096, INIT 4096)
+   310 functions in .pdata, 406 direct call edges from 721 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0xbdc2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/usbhub.sys  (x64, 559272 bytes, .text 393216, fothk 4096, PAGE 4096, INIT 4096)
+   1050 functions in .pdata, 4015 direct call edges from 5804 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x60352  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   6 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/volmgr.sys  (x64, 133288 bytes, .text 24576, fothk 4096, PAGE 40960, INIT 4096)
+   305 functions in .pdata, 524 direct call edges from 652 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x5d32  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   4 resyncs after an undecodable byte
+
+== F:/s2c/sv09-boot/Windows/System32/Drivers/fltmgr.sys  (x64, 637096 bytes, .text 151552, fothk 4096, PAGE 200704, PAGEVRF2 24576, PAGEVRF1 28672, INIT 12288)
+   2252 functions in .pdata, 3607 direct call edges from 4643 call sites, 3 CPUID sites in 1 functions
+   reachable from a CPUID function within 3 hops: 1 functions  {'0': 1, '1': 0}
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x1ffb2  0f01d0           xgetbv
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   6 resyncs after an undecodable byte
+
+json -> work\evidence\sv09-boot-chain.json

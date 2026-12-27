@@ -1,0 +1,7 @@
+# Legacy-mainboard bypass: values Windows Setup reads from the PE SYSTEM hive.
+# Without them Setup stops on TPM 2.0 / Secure Boot / CPU / RAM appraisal failures.
+key	SYSTEM	Setup\LabConfig	BypassTPMCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassSecureBootCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassCPUCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassRAMCheck	dword	00000001
+key	SYSTEM	Setup\LabConfig	BypassStorageCheck	dword	00000001

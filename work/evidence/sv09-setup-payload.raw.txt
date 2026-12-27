@@ -1,0 +1,75 @@
+== F:/s2c/media/sources/setup.exe  (x64, 1460360 bytes, .text 696320, fothk 4096)
+   1715 functions in .pdata, 5681 direct call edges from 11796 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/media/sources/appraiser.dll  (x64, 3037328 bytes, .text 2240512, fothk 4096)
+   4880 functions in .pdata, 20317 direct call edges from 36795 call sites, 13 CPUID sites in 6 functions
+   reachable from a CPUID function within 3 hops: 7 functions  {'0': 1, '1': 0, '2': 0}
+   AVX/AVX2              136  (0 reachable from CPUID)  would fault on K10
+        0x72291  c4817e6f0c0b     vmovdqu ymm1, ymmword ptr [r11 + r9]
+        0x72297  c48175740c0a     vpcmpeqb ymm1, ymm1, ymmword ptr [r10 + r9]
+        0x7229d  c5fdd7d1         vpmovmskb edx, ymm1
+        0x722b0  c5f877           vzeroupper
+   AVX-512                47  (0 reachable from CPUID)  would fault on K10
+        0x218a83  62f17e486f09     vmovdqu32 zmm1, zmmword ptr [rcx]
+        0x218a8e  62f17e486f7102   vmovdqu32 zmm6, zmmword ptr [rcx + 0x80]
+        0x218a9a  62f17e486f7901   vmovdqu32 zmm7, zmmword ptr [rcx + 0x40]
+        0x218aa6  62717e486f4103   vmovdqu32 zmm8, zmmword ptr [rcx + 0xc0]
+   PCLMULQDQ              20  (0 reachable from CPUID)  would fault on K10
+        0x218d41  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0x218d47  660f3a44cc11     pclmulqdq xmm1, xmm4, 0x11
+        0x218d5b  660f3a44c400     pclmulqdq xmm0, xmm4, 0
+        0x218d61  660f3a44d411     pclmulqdq xmm2, xmm4, 0x11
+   TZCNT->BSF alias        7  (0 reachable from CPUID)  no fault, differs on 0
+        0x722e3  f30fbcc0         tzcnt eax, eax
+        0x722ec  f30fbcc2         tzcnt eax, edx
+        0x1aebcc  f30fbcc0         tzcnt eax, eax
+        0x1aebed  f30fbcc0         tzcnt eax, eax
+   SSSE3                   3  (0 reachable from CPUID)  would fault on K10
+        0x1aed3c  660f3800c8       pshufb xmm1, xmm0
+        0x218854  660f38041583fe07 pmaddubsw xmm2, xmmword ptr [rip + 0x7fe83]
+        0x218861  660f38041d66fe07 pmaddubsw xmm3, xmmword ptr [rip + 0x7fe66]
+   SSE4.1                  2  (0 reachable from CPUID)  would fault on K10
+        0x1af2ad  660f3817c0       ptest xmm0, xmm0
+        0x218e7a  660f3a16c801     pextrd eax, xmm1, 1
+   XSAVE family            1  (0 reachable from CPUID)  would fault, but std tests CPUID.1:ECX.OSXSAVE first
+        0x96e9  0f01d0           xgetbv
+   faulting instructions: 208 total, 208 NOT reachable from a CPUID function
+   177 resyncs after an undecodable byte
+   35 faulting instructions sit outside the .pdata table
+   biggest unreachable faulting functions:
+              93 at 0x218a7c  AVX-512 x47, AVX/AVX2 x46
+              39 at 0x1aeed4  AVX/AVX2 x36, TZCNT->BSF alias x3
+              16 at 0x1aeb44  AVX/AVX2 x14, TZCNT->BSF alias x2
+              15 at 0x1aec60  AVX/AVX2 x14, SSSE3 x1
+              14 at 0x1aed98  AVX/AVX2 x14
+               2 at 0x21878c  SSSE3 x2
+               1 at 0x1af144  SSE4.1 x1
+
+== F:/s2c/media/sources/setupcore.dll  (x64, 2918560 bytes, .text 1593344, fothk 4096)
+   3284 functions in .pdata, 13470 direct call edges from 26601 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/media/sources/setupplatform.dll  (x64, 9353616 bytes, .text 5378048, fothk 4096)
+   13096 functions in .pdata, 31412 direct call edges from 64763 call sites, 5 CPUID sites in 4 functions
+   reachable from a CPUID function within 3 hops: 40 functions  {'0': 0, '1': 0, '2': 0, '3': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+== F:/s2c/media/sources/mediasetupuimgr.dll  (x64, 1726624 bytes, .text 540672, fothk 4096)
+   1749 functions in .pdata, 5512 direct call edges from 10502 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   0 resyncs after an undecodable byte
+
+== F:/s2c/media/sources/upgradeagent.dll  (x64, 3156352 bytes, .text 1351680, fothk 4096)
+   4569 functions in .pdata, 9009 direct call edges from 15061 call sites, 0 CPUID sites in 0 functions
+   reachable from a CPUID function within 3 hops: 0 functions  {'0': 0, '1': 0}
+   faulting instructions: 0 total, 0 NOT reachable from a CPUID function
+   2 resyncs after an undecodable byte
+
+json -> work\evidence\sv09-setup-payload.json

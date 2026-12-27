@@ -1,0 +1,175 @@
+# isa-check evidence: 19044-boot-chain
+# source LTSC 2021 build 19044 boot.wim index 2 (Windows Setup), read-only DISM mount
+# scanner tools/isa-check.py sha256 513a4e13513627497eba31bbfd31b7b245625733ddce004fecc120ed6b5b3a91
+# command python -I tools/isa-check.py --json <this file> <the files listed below>
+# each row below is one scanned binary; sizes and hashes identify it on the media
+## F:/s2c/ltsc-boot/Windows/System32/winload.efi
+#   size 1823296 sha256 4b03acd0f15b59f2b1e6ec0d56c855fa5164624e28d427911bf0e4ec6c188295
+#   arch x64 functions 4497 cpuid_sites 28 cpuid_functions 16 reachable 73 resyncs 52 truncated False outside_table 4
+#   AVX/AVX2              398  reachable_from_cpuid      0
+#   AES-NI                155  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   SSSE3                  38  reachable_from_cpuid      0
+#   PCLMULQDQ              10  reachable_from_cpuid      0
+#   XSAVE family            6  reachable_from_cpuid      0
+#   SSE4.2                  6  reachable_from_cpuid      6
+#   RDRAND/RDSEED           3  reachable_from_cpuid      0
+#   fault_total 666 ungated_total 660
+## F:/s2c/ltsc-boot/Windows/System32/winload.exe
+#   size 1556176 sha256 e572d9e05fafde8d6baa0c341a3d61a44bfd8c9c71c6080cec7612462666d026
+#   arch x64 functions 3717 cpuid_sites 30 cpuid_functions 16 reachable 62 resyncs 45 truncated False outside_table 4
+#   AVX/AVX2              398  reachable_from_cpuid      0
+#   AES-NI                155  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   SSSE3                  38  reachable_from_cpuid      0
+#   PCLMULQDQ              10  reachable_from_cpuid      0
+#   XSAVE family            6  reachable_from_cpuid      0
+#   SSE4.2                  6  reachable_from_cpuid      6
+#   RDRAND/RDSEED           3  reachable_from_cpuid      0
+#   fault_total 666 ungated_total 660
+## F:/s2c/ltsc-boot/Windows/System32/hal.dll
+#   size 17200 sha256 8d0e4ac3fb5f47ee94be66d38aeafa3d5f0c46b2ad27fea5ad9bcc7c42bb3ed3
+#   arch x64 functions 0 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/ci.dll
+#   size 917896 sha256 1ee1cd9b175fa2d547d026291988345a1e917c6461bc79ad411a101a68bf9a25
+#   arch x64 functions 2063 cpuid_sites 6 cpuid_functions 1 reachable 2 resyncs 2 truncated False outside_table 0
+#   BMI1/BMI2             812  reachable_from_cpuid      0
+#   AVX/AVX2              398  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   SSSE3                  20  reachable_from_cpuid      0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 1286 ungated_total 1286
+## F:/s2c/ltsc-boot/Windows/System32/smss.exe
+#   size 155976 sha256 56afe5133fdc5806ec6b19436f7b55f1499cfc94619740c171424fbcf7808fd3
+#   arch x64 functions 318 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/csrss.exe
+#   size 17600 sha256 6f1c9b4c187669bc0371260d121caf48d65f829a9104c483befbd8fc0bed24f5
+#   arch x64 functions 10 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/wininit.exe
+#   size 432856 sha256 24a0e0ace66aeb97d101df232a571368c4068d9b46b9d3e9c22f8c10d0be7dc4
+#   arch x64 functions 764 cpuid_sites 3 cpuid_functions 1 reachable 1 resyncs 15 truncated False outside_table 0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/services.exe
+#   size 714856 sha256 dfbea9e8c316d9bc118b454b0c722cd674c30d0a256340200e2c3a7480cba674
+#   arch x64 functions 1715 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/lsm.dll
+#   size 848384 sha256 c02929a18a7db37a34cebf307afeb115aabaabb2980d689745b4e50cded9e848
+#   arch x64 functions 2059 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/svchost.exe
+#   size 57360 sha256 643ec58e82e0272c97c2a59f6020970d881af19c0ad5029db9c958c13b6558c7
+#   arch x64 functions 141 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/wimgapi.dll
+#   size 764728 sha256 c0af808954ce4c93ea47d6dd567f34daf63d6571ebd7273beeb28d2ef9d86988
+#   arch x64 functions 1269 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 22 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/ntdll.dll
+#   size 2024736 sha256 12d1bac765448db638adc8327de1101e5e2eb5829b8da7edd5b216a45c717eec
+#   arch x64 functions 4884 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 6 truncated False outside_table 0
+#   XSAVE family            6  reachable_from_cpuid      0
+#   RDRAND/RDSEED           5  reachable_from_cpuid      0
+#   fault_total 5 ungated_total 5
+## F:/s2c/ltsc-boot/Windows/System32/kernelbase.dll
+#   size 2923944 sha256 79eadbc61d0762e6931ee5e49007898596ece6bc2a61c080ada7a2c70992d6e6
+#   arch x64 functions 4947 cpuid_sites 5 cpuid_functions 2 reachable 3 resyncs 234 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/bcrypt.dll
+#   size 146248 sha256 0f14bb6286686143d6192376c2f965d7e71a0c3fae73773da56a7fcd5e355f4d
+#   arch x64 functions 391 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 5 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/ntoskrnl.exe
+#   size 10846032 sha256 11dce42a13a49f025856414748b03e62db7c955d6894a3c36cb3776aa45be857
+#   arch x64 functions 35429 cpuid_sites 147 cpuid_functions 84 reachable 504 resyncs 9156 truncated False outside_table 4
+#   AVX/AVX2              399  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   XSAVE family           20  reachable_from_cpuid      0
+#   SSSE3                  20  reachable_from_cpuid      0
+#   AVX-512                 3  reachable_from_cpuid      0
+#   RDRAND/RDSEED           1  reachable_from_cpuid      0
+#   fault_total 479 ungated_total 479
+## F:/s2c/ltsc-boot/Windows/System32/win32k.sys
+#   size 596992 sha256 ccbccd09533f8b176fa478506b883bab7185b867fb7fad1ae895b3fbdc2115f8
+#   arch x64 functions 4192 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/win32kbase.sys
+#   size 2891776 sha256 a5c9c59cc89827334f7c7e4d504f6a7390298f6231d84980ab495a6b02cde5a6
+#   arch x64 functions 9809 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/win32kfull.sys
+#   size 3818496 sha256 1811dd164721bd2a653ed4481480558603cfb8e84afe11b5e486596854c39ec3
+#   arch x64 functions 11345 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 6 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/user32.dll
+#   size 1708056 sha256 a1331a9b4c8cca6ccdda97efa7b57fe249cb1753b0ee9c212a41856866c21b23
+#   arch x64 functions 2414 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 150 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/gdi32.dll
+#   size 166312 sha256 de75aea74bf6453f42f02b949a6a3dc00ecef4ae16310fc4a0acb6d869e1fd2a
+#   arch x64 functions 366 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 6 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/ntfs.sys
+#   size 2850616 sha256 ded3854a315499432b2edca3047f06d3da91ef9e2865b5f3c2bc0e4f01f83a97
+#   arch x64 functions 5057 cpuid_sites 2 cpuid_functions 1 reachable 2 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/cng.sys
+#   size 746912 sha256 996ad7f3967a45a741b10b33f27e0b49ae115d964334dc65c2858289c6cfff59
+#   arch x64 functions 1596 cpuid_sites 6 cpuid_functions 2 reachable 3 resyncs 4 truncated False outside_table 0
+#   BMI1/BMI2             812  reachable_from_cpuid      0
+#   AVX/AVX2              727  reachable_from_cpuid      0
+#   AES-NI                165  reachable_from_cpuid      0
+#   SHA-NI                 56  reachable_from_cpuid      0
+#   SSSE3                  40  reachable_from_cpuid      0
+#   PCLMULQDQ              10  reachable_from_cpuid      0
+#   RDRAND/RDSEED           2  reachable_from_cpuid      0
+#   XSAVE family            1  reachable_from_cpuid      0
+#   fault_total 1812 ungated_total 1812
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/disk.sys
+#   size 98624 sha256 30451b36bb163ef5c03ea596b3de1c658326094fdaf3bef712d1660cf64f2d4a
+#   arch x64 functions 191 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/partmgr.sys
+#   size 182584 sha256 bbb59844586e85ca2123b30ff76e09711642b60d33cb29aaba374cd48f241902
+#   arch x64 functions 566 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/classpnp.sys
+#   size 423760 sha256 0ff3b2f10612a61b49f7cd1142351d1cad957b680e15fc8fd35c0a896188862d
+#   arch x64 functions 758 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/storahci.sys
+#   size 186168 sha256 688665b39022b82314f50d4d39c254f66e4aa7943f89a09afebb18ed049dc509
+#   arch x64 functions 433 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/ataport.sys
+#   size 224080 sha256 f9041a850e8ccd4c4029d56af4e9058148f7300d6b14e63f4e542ee00712c37f
+#   arch x64 functions 767 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/usbport.sys
+#   size 473400 sha256 f8be96d3d5dd68ac770587db56dbe5aef3de6438b3fdbcabf019615fb490db92
+#   arch x64 functions 1110 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/usbstor.sys
+#   size 136528 sha256 d4ffb3a16cb42c7cb6bb9c75ded63eabf3bed6bf4bf0ab35800b63490e51e849
+#   arch x64 functions 269 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/usbehci.sys
+#   size 86544 sha256 3ae5ed5eafbc52028d082d3ec04b526ef60f5d74bbc79dd210a22d9238c61262
+#   arch x64 functions 211 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 0 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/usbhub.sys
+#   size 528184 sha256 42404ec0f658121f6553b7daa3511ed512b7f4b336c2032ba85cd91e8879eeae
+#   arch x64 functions 1346 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 2 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/volmgr.sys
+#   size 90960 sha256 a03b110c6711efbd8bcf4391941a2e77aedac5462c10479050f9318e94c62ced
+#   arch x64 functions 279 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 4 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
+## F:/s2c/ltsc-boot/Windows/System32/Drivers/fltmgr.sys
+#   size 435000 sha256 d64288d4f49c5fa84faf17f568fe74f66e459b502f71f61f47d52371c03dbb50
+#   arch x64 functions 1566 cpuid_sites 0 cpuid_functions 0 reachable 0 resyncs 8 truncated False outside_table 0
+#   fault_total 0 ungated_total 0
